@@ -63,7 +63,7 @@
     </dl>
     <div class="mb-charts">
       <figure class="mb-chart">
-        <figcaption><h3>YOLO nano: throughput</h3><p>Inferences per second for the W8A8 variant on November 17 and on November 29.</p></figcaption>
+        <figcaption><h3>YOLO nano: throughput</h3><p>Inferences per second for the W8A8 variant on November 17 and on November 29. Before each inference, the CVU resizes the 1280×720 camera frame to the model input. Neat Core 0.6.2 makes this resize much faster, so it no longer holds back the MLA.</p></figcaption>
         <ul class="mb-legend"><li><span class="mb-key mb-key-before" aria-hidden="true"></span>November 17</li><li><span class="mb-key mb-key-after" aria-hidden="true"></span>November 29</li></ul>
         <ul class="mb-bars mb-pairs">
         <li title="YOLOv8n-det: 993.7 inferences/s on November 17, 1,611.7 on November 29"><span class="mb-bar-name">YOLOv8n-det</span><span class="mb-bar-track mb-pair"><span class="mb-bar-fill mb-bar-before" style="width:61.7%"></span><span class="mb-bar-fill" style="width:100.0%"></span></span><span class="mb-bar-value"><b>1,611.7</b>+62%</span></li>
