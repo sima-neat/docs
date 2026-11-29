@@ -15,9 +15,6 @@ until the merge, so read every number again from the
 
 | On the page | Source |
 | --- | --- |
-| 3 new filters | the Platform, Neat Core and Compiler filters of the catalog |
-| 6 faster YOLO nano models, +62% | the YOLO nano chart below |
-| 6 speculative decoding models | the models of the Table view with MTP or DFlash in their name and a measured result |
 | headline results | the Performance and Accuracy sections of each model page, for the variant named on the tile |
 | YOLO nano chart, November 29 | the Table view, W8A8 |
 | YOLO nano chart, November 17 | the Nov 17 announcement for the three detectors, and the `main` catalog's performance results for the three OBB models |
