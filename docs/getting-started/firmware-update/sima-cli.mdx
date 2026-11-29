@@ -6,29 +6,18 @@ sidebar_position: 1
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ElxrFilesystem from '@site/src/components/ElxrFilesystem';
 
 # Update with sima-cli
 
 Use `sima-cli update` when the DevKit is running and reachable over the network. This method downloads the firmware image and triggers the update on the DevKit.
 
 :::note
-`sima-cli update` installs official SiMa.ai builds only. If you built your own image, see [Flash an Image to eMMC](/hardware/deployment/flash-image) instead.
+To write a full system image directly to eMMC, including an image you built yourself, see [Flash an Image to eMMC](/hardware/deployment/flash-image).
 :::
 
 :::note
 DevKits running 2.x firmware cannot use this update mechanism to move directly to 3.0. Follow [Convert from 2.1.3 to 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) once. After conversion, use `sima-cli update` to update from eLxr 3.0 to a newer release.
-:::
-
-## How eLxr 3.0 and Later Updates Work
-
-The Palette image uses **A/B system slots** and **OverlayFS**, an overlay filesystem. Each slot holds a base system image. OverlayFS combines the running image with a writable layer under `/data/overlay`, so locally installed packages, configuration changes, and home-directory files can persist across reboots and image updates. Other files stored in `/data` are separate from this overlay.
-
-On a Modalix DevKit already provisioned with eLxr 3.0 or later, `sima-cli update` verifies a signed full-system **SWU bundle** and uses **SWUpdate** to install it into the inactive slot. The current slot remains available, and `/data` is preserved unless you approve overlay cleanup. Reboot to activate the new slot; the board's health service then confirms the boot. Use `--inspect` after reboot to check the running version and boot status.
-
-Because the writable overlay is shared across slots, its files and package metadata can override the newly installed image. If `sima-cli` detects package metadata from a different image build, it offers to clean the overlay during the update. Back up needed files before accepting. The inventory saved under `/data/.overlay-backup` records packages and file metadata, **not file contents**; it is not a restore archive. Reinstall required software and reapply settings after a clean-overlay update.
-
-:::caution Automatic confirmation
-With `--yes` (`-y`), a detected image/overlay package-build mismatch selects overlay cleanup automatically. This can remove local packages, settings, credentials, and home-directory files. Other `/data` files are retained. Review the update interactively if you need to decide whether to keep the overlay.
 :::
 
 ## Start an Update
@@ -52,7 +41,7 @@ modalix:~$ sima-cli update
 On eLxr 3.0 or later, omitting the version selects the published GA release. To select a release explicitly, run:
 
 ```console
-modalix:~$ sima-cli update -v 3.0.0
+modalix:~$ sima-cli update -v 3.0.1
 ```
 
 You can also provide an official signed SWU bundle as a local file or an HTTP(S) URL. A local path refers to a file on the machine running `sima-cli`.
@@ -61,10 +50,10 @@ You can also provide an official signed SWU bundle as a local file or an HTTP(S)
 modalix:~$ sima-cli update /path/to/full-system.swu
 ```
 
-On MLSoC running Yocto Linux, provide the appropriate firmware archive URL instead.
+URL-based updates are supported on both MLSoC running Yocto Linux and Modalix running eLxr 3.0 or later. For eLxr 3.0 or later, use a signed full-system `.swu` bundle:
 
 ```console
-modalix:~$ sima-cli update https://your-server/image.tar.gz
+modalix:~$ sima-cli update https://your-server/full-system.swu
 ```
 
 </TabItem>
@@ -93,8 +82,30 @@ sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /
 
 To download an image or SWU bundle without installing it, run `sima-cli download` with the URL of the appropriate official artifact. A boot image used for netboot and an SWU bundle used for A/B updates serve different purposes; choose the artifact for your update method.
 
+For example, download the signed Palette SDK 3.0.1 SWU bundle for Modalix. This is the same URL resolved by `sima-cli update -v 3.0.1`:
+
+```console
+sima-cli download https://docs.sima.ai/pkg_downloads/SDK3.0.1/devkit/modalix/elxr/elxr-palette-modalix-3.0.1-agate-arm64.swu
+```
+
 </TabItem>
 </Tabs>
+
+## How eLxr 3.0 and Later Updates Work
+
+The Palette 3.0+ eLxr image uses **A/B system slots** and **OverlayFS**, an overlay filesystem. Each slot holds a base system image. OverlayFS combines the running image with a writable layer under `/data/overlay`, so locally installed packages, configuration changes, and home-directory files can persist across reboots and image updates. Other files stored in `/data` are separate from this overlay.
+
+<ElxrFilesystem />
+
+On a Modalix DevKit already provisioned with eLxr 3.0 or later, `sima-cli update` verifies a signed full-system **SWU bundle** and uses **SWUpdate** to install it into the inactive slot. The current slot remains available, and `/data` is preserved unless you approve overlay cleanup. Reboot to activate the new slot; the board's health service then confirms the boot. Use `--inspect` after reboot to check the running version and boot status.
+
+The Palette SWU image is signed. By default, `sima-cli` downloads the [public SiMa.ai signing certificate](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem) and supplies it to SWUpdate to verify the bundle's signature before installation. The certificate contains the public key used for signature verification.
+
+Because the writable overlay is shared across slots, its files and package metadata can override the newly installed image. If `sima-cli` detects package metadata from a different image build, it offers to clean the overlay during the update. Back up needed files before accepting. The inventory saved under `/data/.overlay-backup` records packages and file metadata, **not file contents**; it is not a restore archive. Reinstall required software and reapply settings after a clean-overlay update.
+
+:::caution Automatic confirmation
+With `--yes` (`-y`), a detected image/overlay package-build mismatch selects overlay cleanup automatically. This can remove local packages, settings, credentials, and home-directory files. Other `/data` files are retained. Review the update interactively if you need to decide whether to keep the overlay.
+:::
 
 ## Inspect, Reset, or Switch Slots
 
@@ -108,6 +119,7 @@ These operations require Modalix firmware already running eLxr 3.0 or later. Run
 | `--dryrun` | Preview an update, overlay reset, or slot swap without installing firmware, changing slots, or resetting the overlay. Cannot be combined with `--inspect`. |
 | `--verbose` | Add detailed package comparisons and overlay file categories to inspection or update output. |
 | `--reboot` | Reboot after a successful installation, reset, or slot selection. Without it, reboot separately when instructed. |
+| `--signing-cert` | For eLxr 3.0+ images you sign yourself, supply the matching public PEM certificate as an HTTP(S) URL or local file. Official Palette images use the SiMa.ai-hosted certificate automatically. |
 | `-v, --version` | Select the release to install. A version or bundle can also be supplied as a positional argument; `--version` takes precedence. |
 | `--ip` | Target a network-reachable DevKit from the host. |
 | `-y, --yes` | Skip confirmation prompts. During an update, this also accepts overlay cleanup when an image/overlay package-build mismatch is detected. |
@@ -148,3 +160,16 @@ Use `--swap` to return to an available version already installed in the inactive
 The shared overlay and other `/data` files persist through a swap. Overlay customizations may override files or package metadata in the selected version, so a slot swap does not restore a clean system or roll back your data.
 
 For a full reflash or recovery, use [Net Boot Recovery](/hardware/getting-started/firmware-update/net-boot). Moving from 2.x to 3.0 still requires [Convert from 2.1.3 to 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0).
+
+## Signing Certificate
+
+For official Palette images, run `sima-cli update` without extra certificate options. The CLI automatically downloads the [SiMa.ai-hosted public certificate](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem), and SWUpdate uses it to verify the image signature and integrity before installation.
+
+Use `--signing-cert URL_OR_FILE` when you build and sign your own eLxr 3.0+ device image. Provide the matching public PEM certificate as an HTTP(S) URL or a local file so SWUpdate can verify your signed image.
+
+Local certificate paths refer to the machine running `sima-cli`. With `--ip`, the file is read on the host and the certificate is staged temporarily on the DevKit.
+
+```console
+sima-cli update https://your-server/custom-system.swu --signing-cert https://your-server/your-signing-cert.pem
+sima-cli update --ip {ip_address_of_the_devkit} /path/to/custom-system.swu --signing-cert /path/to/your-signing-cert.pem
+```

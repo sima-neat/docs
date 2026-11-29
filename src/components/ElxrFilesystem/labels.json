@@ -1,0 +1,202 @@
+{
+  "en": {
+    "title": "Palette 3.0+ eLxr filesystem",
+    "example": "Example: slot A is running; slot B is the update target.",
+    "root": "What the running system sees",
+    "merged": "OverlayFS combines the selected base + writable changes",
+    "running": "RUNNING",
+    "inactive": "INACTIVE",
+    "slotA": "Slot A",
+    "slotB": "Slot B",
+    "base": [
+      "Base system",
+      "image"
+    ],
+    "target": [
+      "Next update",
+      "target"
+    ],
+    "bundle": "Signed SWU",
+    "overlay": "Writable overlay",
+    "custom": [
+      "Packages · settings",
+      "Home-directory files"
+    ],
+    "other": "Other persistent files",
+    "outside": "outside the overlay",
+    "examples": "Datasets · app data",
+    "shared": "Shared by both slots",
+    "reboot": "After update + reboot",
+    "after": [
+      "Slot B supplies the base image.",
+      "The same overlay is applied.",
+      "Slot A remains available."
+    ],
+    "footer": "Shared overlay changes can override files in either base image.",
+    "alt": "Logical Palette 3.0+ eLxr layout: OverlayFS combines the running slot A base image with the shared writable overlay under /data. A signed SWU updates inactive slot B. Other persistent data is stored separately from the overlay.",
+    "caption": "After an update and reboot, the A/B roles switch. Resetting the shared overlay removes local packages, settings and home-directory files; other files in /data remain.",
+    "open": "Open the filesystem diagram at full size",
+    "scroll": "On a small screen, scroll the diagram sideways or open it at full size.",
+    "slots": "A/B base images"
+  },
+  "ja": {
+    "title": "Palette 3.0+ eLxr のファイルシステム",
+    "example": "例：スロット A が実行中、スロット B が更新先です。",
+    "root": "実行中のシステムから見える内容",
+    "merged": "OverlayFS が選択したベースと書き込み変更を統合",
+    "running": "実行中",
+    "inactive": "非アクティブ",
+    "slotA": "スロット A",
+    "slotB": "スロット B",
+    "base": [
+      "ベースシステム",
+      "イメージ"
+    ],
+    "target": [
+      "次の更新の",
+      "書き込み先"
+    ],
+    "bundle": "署名付き SWU",
+    "overlay": "書き込み可能なレイヤー",
+    "custom": [
+      "パッケージ・設定",
+      "ホーム内のファイル"
+    ],
+    "other": "その他の永続ファイル",
+    "outside": "オーバーレイの外部",
+    "examples": "データセット・アプリデータ",
+    "shared": "両スロットで共有",
+    "reboot": "更新と再起動の後",
+    "after": [
+      "スロット B がベースを提供。",
+      "同じオーバーレイを適用。",
+      "スロット A は引き続き利用可能。"
+    ],
+    "footer": "共有オーバーレイの変更は、どちらのベースイメージよりも優先される場合があります。",
+    "alt": "Palette 3.0+ eLxr の論理構成。OverlayFS は、実行中のスロット A のベースイメージと /data 内の共有書き込みレイヤーを統合します。署名付き SWU は非アクティブなスロット B を更新します。その他の永続データはオーバーレイの外に保存されます。",
+    "caption": "更新と再起動の後は A/B の役割が切り替わります。共有オーバーレイをリセットすると、ローカルパッケージ、設定、ホーム内のファイルが削除されます。その他の /data ファイルは保持されます。",
+    "open": "ファイルシステムの図を原寸で開く",
+    "scroll": "小さな画面では図を横にスクロールするか、原寸で開いてください。",
+    "slots": "ベースイメージ A/B"
+  },
+  "ko": {
+    "title": "Palette 3.0+ eLxr 파일 시스템",
+    "example": "예: 슬롯 A가 실행 중이며 슬롯 B가 업데이트 대상입니다.",
+    "root": "실행 중인 시스템에 보이는 내용",
+    "merged": "OverlayFS가 선택한 기본 이미지와 쓰기 변경 사항을 결합",
+    "running": "실행 중",
+    "inactive": "비활성",
+    "slotA": "슬롯 A",
+    "slotB": "슬롯 B",
+    "base": [
+      "기본 시스템",
+      "이미지"
+    ],
+    "target": [
+      "다음 업데이트",
+      "대상"
+    ],
+    "bundle": "서명된 SWU",
+    "overlay": "쓰기 가능한 오버레이",
+    "custom": [
+      "패키지 · 설정",
+      "홈 디렉터리 파일"
+    ],
+    "other": "기타 영구 파일",
+    "outside": "오버레이 외부",
+    "examples": "데이터셋 · 앱 데이터",
+    "shared": "두 슬롯에서 공유",
+    "reboot": "업데이트 및 재부팅 후",
+    "after": [
+      "슬롯 B가 기본 이미지를 제공합니다.",
+      "동일한 오버레이가 적용됩니다.",
+      "슬롯 A는 계속 사용할 수 있습니다."
+    ],
+    "footer": "공유 오버레이의 변경 사항이 두 기본 이미지의 파일보다 우선할 수 있습니다.",
+    "alt": "Palette 3.0+ eLxr 논리 구성: OverlayFS는 실행 중인 슬롯 A의 기본 이미지와 /data 아래의 공유 쓰기 가능한 오버레이를 결합합니다. 서명된 SWU는 비활성 슬롯 B를 업데이트합니다. 기타 영구 데이터는 오버레이와 별도로 저장됩니다.",
+    "caption": "업데이트 및 재부팅 후 A/B 역할이 전환됩니다. 공유 오버레이를 재설정하면 로컬 패키지, 설정 및 홈 디렉터리 파일이 삭제되며 다른 /data 파일은 유지됩니다.",
+    "open": "파일 시스템 다이어그램을 원래 크기로 열기",
+    "scroll": "작은 화면에서는 다이어그램을 가로로 스크롤하거나 원래 크기로 여세요.",
+    "slots": "A/B 기본 이미지"
+  },
+  "zh-Hant": {
+    "title": "Palette 3.0+ eLxr 檔案系統",
+    "example": "範例：插槽 A 正在運作，插槽 B 是更新目標。",
+    "root": "運作中的系統所見的內容",
+    "merged": "OverlayFS 結合所選基礎映像與可寫入變更",
+    "running": "運作中",
+    "inactive": "非作用中",
+    "slotA": "插槽 A",
+    "slotB": "插槽 B",
+    "base": [
+      "基礎系統",
+      "映像"
+    ],
+    "target": [
+      "下次更新",
+      "寫入目標"
+    ],
+    "bundle": "已簽署的 SWU",
+    "overlay": "可寫入覆蓋層",
+    "custom": [
+      "套件・設定",
+      "家目錄檔案"
+    ],
+    "other": "其他持續保留的檔案",
+    "outside": "覆蓋層以外",
+    "examples": "資料集・應用程式資料",
+    "shared": "兩個插槽共用",
+    "reboot": "更新並重新啟動後",
+    "after": [
+      "插槽 B 提供基礎映像。",
+      "套用相同的覆蓋層。",
+      "插槽 A 仍可使用。"
+    ],
+    "footer": "共用覆蓋層中的變更可能覆寫任一基礎映像內的檔案。",
+    "alt": "Palette 3.0+ eLxr 邏輯配置：OverlayFS 將運作中插槽 A 的基礎映像與 /data 下的共用可寫入覆蓋層結合。已簽署的 SWU 更新非作用中的插槽 B。其他持續保留的資料儲存在覆蓋層以外。",
+    "caption": "更新並重新啟動後，A/B 的角色會切換。重設共用覆蓋層會移除本機套件、設定及家目錄檔案；其他 /data 檔案會保留。",
+    "open": "以原始大小開啟檔案系統圖",
+    "scroll": "在小螢幕上，請左右捲動圖表或以原始大小開啟。",
+    "slots": "A/B 基礎映像"
+  },
+  "uk": {
+    "title": "Файлова система Palette 3.0+ eLxr",
+    "example": "Приклад: слот A працює, слот B — ціль оновлення.",
+    "root": "Що бачить запущена система",
+    "merged": "OverlayFS поєднує вибраний образ і зміни у шарі запису",
+    "running": "ПРАЦЮЄ",
+    "inactive": "НЕАКТИВНИЙ",
+    "slotA": "Слот A",
+    "slotB": "Слот B",
+    "base": [
+      "Базовий",
+      "системний образ"
+    ],
+    "target": [
+      "Ціль наступного",
+      "оновлення"
+    ],
+    "bundle": "Підписаний SWU",
+    "overlay": "Шар для запису",
+    "custom": [
+      "Пакети · налаштування",
+      "Файли домашньої теки"
+    ],
+    "other": "Інші постійні файли",
+    "outside": "поза шаром накладання",
+    "examples": "Дані програм · датасети",
+    "shared": "Спільні для обох слотів",
+    "reboot": "Після оновлення й перезапуску",
+    "after": [
+      "Слот B надає базовий образ.",
+      "Застосовується той самий шар.",
+      "Слот A залишається доступним."
+    ],
+    "footer": "Зміни спільного шару можуть перекривати файли обох базових образів.",
+    "alt": "Логічна структура Palette 3.0+ eLxr: OverlayFS поєднує базовий образ активного слота A зі спільним шаром для запису в /data. Підписаний пакет SWU оновлює неактивний слот B. Інші постійні дані зберігаються поза шаром накладання.",
+    "caption": "Після оновлення й перезавантаження ролі A/B змінюються. Скидання спільного шару видаляє локальні пакети, налаштування й файли домашнього каталогу; інші файли /data зберігаються.",
+    "open": "Відкрити схему файлової системи в повному розмірі",
+    "scroll": "На малому екрані прокрутіть схему горизонтально або відкрийте її в повному розмірі.",
+    "slots": "Базові образи A/B"
+  }
+}
