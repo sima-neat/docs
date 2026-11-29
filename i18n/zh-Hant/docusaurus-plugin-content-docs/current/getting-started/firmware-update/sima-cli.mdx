@@ -1,6 +1,6 @@
 ---
-title: 使用 sima-cli 更新
-description: 使用 sima-cli 透過網路更新正在運行的 Modalix DevKit。
+title: "使用 sima-cli 更新"
+description: "使用 sima-cli 透過網路更新運作中的 Modalix DevKit。"
 sidebar_position: 1
 ---
 
@@ -9,65 +9,142 @@ import TabItem from '@theme/TabItem';
 
 # 使用 sima-cli 更新
 
-當 DevKit 正在執行且可透過網路存取時，請使用 `sima-cli update`。此方法會下載韌體映像，並在 DevKit 上觸發更新。
+當 DevKit 正在運作且可透過網路存取時，請使用 `sima-cli update`。此方法會下載韌體映像並在 DevKit 上啟動更新。
 
 :::note
-`sima-cli update` 只會安裝 SiMa.ai 官方建置版本。如果您使用自行建置的映像檔，請改為參閱[將映像檔燒錄到 eMMC](/hardware/deployment/flash-image)。
+`sima-cli update` 會安裝 SiMa.ai 官方建置。若使用自行建置的映像，請參閱[將映像寫入 eMMC](/hardware/deployment/flash-image)。
 :::
 
 :::note
-執行 2.x 韌體的 DevKit 無法使用此更新機制直接升級到 3.0。請先按照 [從 2.1.3 升級到 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) 的步驟進行轉換。轉換完成後，使用 `sima-cli update` 從 eLxr 3.0 升級到更新的版本。
+執行 2.x 韌體的 DevKit 無法使用此更新機制直接轉換至 3.0。請先依照[從 2.1.3 轉換至 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) 的步驟進行一次轉換。轉換後，即可使用 `sima-cli update` 從 eLxr 3.0 更新至較新的版本。
 :::
 
-在繼續之前，請確認主機可以透過網路存取 DevKit。請參閱：
+## eLxr 3.0 及更新版本的更新設計
+
+Palette 映像使用 **A/B 系統插槽**與覆蓋檔案系統 **OverlayFS**。每個插槽都儲存一份基礎系統映像。OverlayFS 將運作中的映像與 `/data/overlay` 下的可寫入層結合，因此本機安裝的套件、設定變更和家目錄檔案可在重新啟動及映像更新後保留。儲存在 `/data` 的其他檔案與此覆蓋層分開。
+
+在已佈建 eLxr 3.0 或更新版本的 Modalix DevKit 上，`sima-cli update` 會驗證已簽署的完整系統 **SWU 套件包**，再透過 **SWUpdate** 將其安裝至非作用中插槽。目前的插槽仍可使用，且除非您同意清理覆蓋層，否則會保留 `/data`。重新啟動後，新插槽才會啟用，接著由開發板的健康檢查服務確認開機狀態。重新啟動後，請使用 `--inspect` 檢查執行中的版本和開機狀態。
+
+可寫入的覆蓋層由兩個插槽共用，因此其中的檔案與套件中繼資料可能覆寫新安裝的映像。若 `sima-cli` 偵測到來自不同映像建置的套件中繼資料，就會在更新時提供清理覆蓋層的選項。接受前請先備份所需檔案。儲存在 `/data/.overlay-backup` 的清冊會記錄套件與檔案中繼資料，**不包含檔案內容**，因此不是可還原的封存檔。清理覆蓋層並更新後，請重新安裝必要的軟體並重新套用設定。
+
+:::caution 自動確認
+使用 `--yes` (`-y`) 時，若偵測到映像與覆蓋層的套件建置不一致，便會自動選擇清理覆蓋層。這可能移除本機套件、設定、憑證資料和家目錄檔案。其他 `/data` 檔案會保留。若需要決定是否保留覆蓋層，請以互動方式檢視更新。
+:::
+
+## 開始更新
+
+請在執行命令的電腦上使用最新版的 `sima-cli`。執行 `sima-cli update --help` 查看可用選項；若提示需要 Developer Portal 存取權，請使用 `sima-cli login`。
+
+繼續之前，請確認主機可透過網路存取 DevKit。請參閱：
 
 - [獨立模式網路設定](/hardware/getting-started/standalone-mode/network)
 - [PCIe 模式虛擬網路設定](/hardware/getting-started/pcie-mode/virtual-network)
 
 <Tabs groupId="sima-cli-source">
-<TabItem value="from-devkit" label="從 DevKit" default>
+<TabItem value="from-devkit" label="從 DevKit 執行" default>
 
-直接在獨立 DevKit 上執行 `sima-cli`。請確保 DevKit 具有有效的網際網路連線，然後執行：
+在獨立運作的 DevKit 上直接執行 `sima-cli`。請確認 DevKit 已連線至網際網路，然後執行：
 
 ```console
 modalix:~$ sima-cli update
 ```
 
-在執行 Yocto Linux 的 MLSoC 主機上，以及在執行 eLxr 3.0 或更高版本的 Modalix 主機上，如果您已自行下載並託管映像檔，您可以指定完整的 URL，而不是版本字串。這包括從 eLxr 3.0 更新到更新的版本。
+在 eLxr 3.0 或更高版本中，省略版本號會選擇已發布的正式版本。若要明確選擇特定版本，請執行：
 
 ```console
-modalix:~$ sima-cli update http://your-server/image.tar.gz
+modalix:~$ sima-cli update -v 3.0.0
+```
+
+您也可以提供官方簽署的 SWU 封裝，作為本機檔案或 HTTP(S) URL。本機路徑是指在執行 `sima-cli` 的機器上的檔案。
+
+```console
+modalix:~$ sima-cli update /path/to/full-system.swu
+```
+
+在執行 Yocto Linux 的 MLSoC 上，請提供適當的韌體檔案壓縮包 URL。
+
+```console
+modalix:~$ sima-cli update https://your-server/image.tar.gz
 ```
 
 </TabItem>
-<TabItem value="from-host" label="從主機">
+<TabItem value="from-host" label="從主機執行">
 
 :::note
-在執行 Yocto Linux 的 MLSoC 上，以及在執行 eLxr 3.0 或更高版本的 Modalix 上，都支援主機發起的更新，包括從 3.0 更新到更新的版本。對於執行 eLxr 2.x 的 Modalix，請直接在 DevKit 上執行更新；升級到 3.0 需要參考上述連結中的轉換指南。
+主機發起的更新在執行 Yocto Linux 的 MLSoC 上，以及在執行 eLxr 3.0 或更高版本的 Modalix 上均受支援，包括從 3.0 更新到更新的版本。對於執行 eLxr 2.x 的 Modalix，請直接在 DevKit 上執行更新；若要升級到 3.0，請先參閱「技術備註」中的 [從 2.1.3 升級到 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0)。
 :::
 
-從主機執行以下命令：
+請從主機機器上執行此指令：
 
 ```console
 sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit}
 ```
 
-如果適用，此命令還會在主機上安裝適當的 Linux 驅動程式版本。
+對於 PCIe 主機，請在 [PCIe 驅動程式安裝](/hardware/getting-started/pcie-mode/driver-installation) 中檢查相應的主機驅動程式需求。
 
-如果您已下載韌體並在您的網路中託管，請提供 URL 以避免重複下載。
+對於 eLxr 3.0 或更新版本，主機會下載已簽署的 SWU 封包，將其傳輸到 DevKit，並在安裝前驗證傳輸。若要使用已存在於主機上的封包，請提供其本機路徑：
 
 ```console
-sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} http://your-server/image.tar.gz
+sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /path/to/full-system.swu
 ```
 
 </TabItem>
 <TabItem value="download" label="僅下載">
 
-若要僅下載韌體映像以進行手動更新步驟，請使用適當的 Modalix 韌體檔案的 URL 執行 `sima-cli download`。
+若要下載映像檔或 SWU 封包，而無需安裝，請執行 `sima-cli download`，並提供對應的官方成品 URL。用於網路啟動的啟動映像檔和用於 A/B 更新的 SWU 封包用途不同；請根據您的更新方法選擇相應的成品。
 
 </TabItem>
 </Tabs>
 
-:::note
-若要**降級** DevKit 或安裝**非最新版本**的建置（例如，預發布的 `develop` 建置或內部工程映像），請改用 [網路啟動恢復](/hardware/getting-started/firmware-update/net-boot)。它會從主機上的 TFTP 伺服器啟動 DevKit，並直接將目標映像閃存到 eMMC。
+## 檢查、重設或切換插槽。
+
+這些操作需要已執行 Modalix 韌體，且版本為 eLxr 3.0 或更高版本。請在 DevKit 上執行，或從主機新增 `--ip {ip_address_of_the_devkit}`。每次僅執行一個操作；請勿將 `--inspect`、`--reset-overlay` 或 `--swap` 彼此組合，或與韌體版本或套件組合。
+
+| 選項 | 用途 |
+| --- | --- |
+| `--inspect` | 顯示兩個插槽、版本與有效性、運作中與下次開機的插槽、待處理更新與回復狀態、開機次數，以及覆蓋層概觀。不會安裝韌體、切換插槽或重新啟動。 |
+| `--reset-overlay` | 移除可寫入的覆蓋層，不下載韌體或變更選定的插槽。請儘速重新啟動以使用乾淨的基礎映像。 |
+| `--swap` | 選擇下次開機使用的有效非作用中插槽，不下載或安裝韌體。確認前會顯示目前與目標版本。 |
+| `--dryrun` | 預覽更新、覆蓋層重設或插槽切換，不安裝韌體、變更插槽或重設覆蓋層。無法與 `--inspect` 併用。 |
+| `--verbose` | 在檢查或更新輸出中加入詳細套件比較與覆蓋層檔案分類。 |
+| `--reboot` | 成功安裝、重設或選擇插槽後重新啟動。省略此選項時，請依指示另行重新啟動。 |
+| `-v, --version` | 選擇要安裝的版本。也可將版本或套件包作為位置參數；`--version` 優先。 |
+| `--ip` | 從主機指定可透過網路存取的 DevKit。 |
+| `-y, --yes` | 略過確認提示。更新時若偵測到映像與覆蓋層的套件建置不一致，也會接受覆蓋層清理。 |
+
+### 更新前後請仔細檢查。
+
+```console
+sima-cli update --inspect
+sima-cli update --ip {ip_address_of_the_devkit} --inspect --verbose
+```
+
+如果安裝過程中出現連線中斷或錯誤，請在重新嘗試之前檢查 DevKit。安裝程式可能已經為下一次啟動選擇了啟動槽位。重新啟動後，請確認是否正在執行預期的版本，並且啟動狀態是否正常。
+
+### 重設本機變更，但不要更新韌體。
+
+:::caution 重置前請備份檔案。
+「`--reset-overlay`」會移除覆蓋層中的本機套件、軟體、設定、憑證和家目錄檔案。其他「`/data`」檔案會保留，但已儲存的中繼資料清單無法還原已刪除的檔案內容。網路和 SSH 設定可能會還原為映像的預設值，因此重新連線可能需要預設網路設定或序列存取。
 :::
+
+先預覽，然後重設並重新啟動：
+
+```console
+sima-cli update --reset-overlay --dryrun
+sima-cli update --reset-overlay --reboot
+```
+
+除非提供了 `--yes`，否則該指令會要求確認。如果啟動狀態為「待處理」、「不正常」或「未知」，則該指令會拒絕重設。重新啟動後，重新連線並執行 `sima-cli update --inspect`。
+
+### 啟動其他已安裝的版本。
+
+```console
+sima-cli update --swap --dryrun
+sima-cli update --swap --reboot
+```
+
+使用 `--swap` 以切換回已安裝在非作用插槽中的可用版本。無法選取空白或無效的插槽；擱置或未知的啟動狀態也會被拒絕。如果沒有 `--reboot`，目前的系統將繼續執行，直到您單獨重新啟動為止。
+
+共用覆蓋層和其他 `/data` 檔案會在切換過程中保留。覆蓋層的自訂設定可能會覆寫選定版本中的檔案或套件中繼資料，因此插槽切換不會還原到乾淨的系統或將您的資料還原。
+
+若要進行完整的重新燒錄或復原，請使用 [網路開機恢復](/hardware/getting-started/firmware-update/net-boot)。從 2.x 升級到 3.0 仍然需要 [從 2.1.3 升級到 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0)。
