@@ -4,6 +4,8 @@ description: "Modalix HHHL PCIe カードで PCIe 仮想 Ethernet リンクを�
 sidebar_position: 6
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # PCIe カードのブリングアップとトラブルシューティング
 
 このノートは、Modalix HHHL PCIe カードがホストで検出されているのに PCIe 仮想 Ethernet リンクが立ち上がらない場合に使用してください。これは、カードを外付けの Thunderbolt/USB4 エンクロージャーに装着している場合に最もよく発生します。
@@ -107,14 +109,14 @@ sima-user@sima-user-machine:~$ sudo systemctl restart NetworkManager
 
 両側のアドレスを確認します。上記の名前変更を適用していない場合は、ホスト自身のインターフェース名に置き換えてください。
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="ホストマシンで実行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ ip -br addr show veth-simaai
 veth-simaai   UNKNOWN   10.0.0.1/24
 ```
 
-<img src="/img/media/devkit-cli.png" alt="Run on the Modalix card" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/devkit-cli.png')} alt="Modalix カードで実行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima@modalix:~$ ip -br addr show veth-simaai
@@ -145,7 +147,7 @@ SiMa のエンジニアリングから指示がない限り、デフォルトの
 
 `sima-cli device discover` は、仮想 Ethernet 経路のスループットテストを提供します。両端のセットアップは自動で行われるため、カード上でサーバーを起動する必要はありません。
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="ホストマシンで実行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ sima-cli device discover

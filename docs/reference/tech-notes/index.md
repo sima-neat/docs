@@ -14,3 +14,4 @@ Use these pages for platform-specific instructions, advanced setup, and known li
 - [Set Up Bluetooth on the Modalix SoM DevKit](./bluetooth.mdx)
 - [Install ROS 2 on the Modalix SoM DevKit](./ros2.mdx)
 - [PCIe Card Bring-up and Troubleshooting](./pcie-card-bringup.mdx)
+- [Use a USB WiFi Adapter on the Modalix SoM DevKit](./wifi.mdx)

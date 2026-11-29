@@ -4,6 +4,8 @@ description: "在 Modalix HHHL PCIe 卡上啟動並驗證 PCIe 虛擬乙太網�
 sidebar_position: 6
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # PCIe 卡啟動與疑難排解
 
 當主機已偵測到 Modalix HHHL PCIe 卡，但 PCIe 虛擬乙太網路連結無法建立時，請參考本備註——這種情況最常發生在卡片安裝於外接 Thunderbolt/USB4 機殼時。
@@ -108,14 +110,14 @@ sima-user@sima-user-machine:~$ sudo systemctl restart NetworkManager
 
 檢查兩端的位址。如果您未套用上述的重新命名，請替換為主機自己的介面名稱：
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="在主機上執行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ ip -br addr show veth-simaai
 veth-simaai   UNKNOWN   10.0.0.1/24
 ```
 
-<img src="/img/media/devkit-cli.png" alt="Run on the Modalix card" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/devkit-cli.png')} alt="在 Modalix 卡上執行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima@modalix:~$ ip -br addr show veth-simaai
@@ -147,7 +149,7 @@ Detected PCIe virtual ethernet.
 
 `sima-cli device discover` 提供透過虛擬乙太網路路徑的傳輸量測試。它會自行設定兩端——不需要在卡片上啟動伺服器：
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="在主機上執行" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ sima-cli device discover

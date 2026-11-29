@@ -14,3 +14,4 @@ sidebar_position: 1
 - [在 Modalix SoM DevKit 上設定 Bluetooth。](./bluetooth.mdx)
 - [在 Modalix SoM DevKit 上安裝 ROS 2。](./ros2.mdx)
 - [PCIe 卡啟動與疑難排解](./pcie-card-bringup.mdx)
+- [在 Modalix SoM DevKit 上使用 USB WiFi 轉接器。](./wifi.mdx)

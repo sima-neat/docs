@@ -14,3 +14,4 @@ sidebar_position: 1
 - [BluetoothをModalix SoM DevKitに設定します。](./bluetooth.mdx)
 - [ROS 2 を Modalix SoM DevKit にインストールします。](./ros2.mdx)
 - [PCIe カードのブリングアップとトラブルシューティング](./pcie-card-bringup.mdx)
+- [Modalix SoM DevKit で USB WiFi アダプターを使用する](./wifi.mdx)

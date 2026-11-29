@@ -89,6 +89,7 @@ const sidebars = {
         'reference/tech-notes/nfs',
         'reference/tech-notes/ros2',
         'reference/tech-notes/pcie-card-bringup',
+        'reference/tech-notes/wifi',
       ]),
     ]),
   ],

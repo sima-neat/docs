@@ -4,6 +4,8 @@ description: Bring up and verify the PCIe virtual Ethernet link on a Modalix HHH
 sidebar_position: 6
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # PCIe Card Bring-up and Troubleshooting
 
 Use this note when a Modalix HHHL PCIe card is detected by the host but the PCIe virtual Ethernet link does not come up — most often when the card is in an external Thunderbolt/USB4 enclosure.
@@ -110,14 +112,14 @@ that already exists — a new device event has to fire:
 
 Check the address on each side. Substitute the host's own interface name if you did not apply the rename above:
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ ip -br addr show veth-simaai
 veth-simaai   UNKNOWN   10.0.0.1/24
 ```
 
-<img src="/img/media/devkit-cli.png" alt="Run on the Modalix card" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/devkit-cli.png')} alt="Run on the Modalix card" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima@modalix:~$ ip -br addr show veth-simaai
@@ -149,7 +151,7 @@ second card uses `10.0.1.1` and `10.0.1.2`. Substitute accordingly throughout.
 
 `sima-cli device discover` offers a throughput test across the virtual Ethernet path. It sets up both ends itself — no server needs to be started on the card:
 
-<img src="/img/media/host-cli.png" alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
+<img src={useBaseUrl('/img/media/host-cli.png')} alt="Run on the host machine" width="55" style={{float: 'left', marginRight: '8px'}} />
 
 ```console
 sima-user@sima-user-machine:~$ sima-cli device discover

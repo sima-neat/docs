@@ -14,3 +14,4 @@ sidebar_position: 1
 - [Налаштуйте Bluetooth на Modalix SoM DevKit.](./bluetooth.mdx)
 - [Встановіть ROS 2 на Modalix SoM DevKit.](./ros2.mdx)
 - [Запуск і усунення несправностей PCIe-карти](./pcie-card-bringup.mdx)
+- [Використовуйте USB-адаптер WiFi на Modalix SoM DevKit](./wifi.mdx)

@@ -22,6 +22,8 @@ Modalix BSP は、Modalix DevKit、Modalix Early Access キット、および Mo
 
 ソース：[simaai-linux](https://github.com/SiMa-ai/simaai-linux)（カーネルとデバイスツリー）、[sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot)（U-Boot）、および [meta-simaai](https://github.com/SiMa-ai/meta-simaai)（Yocto レイヤー）。
 
+公開されているカーネルと U-Boot のリポジトリには、リリース 3.0 のソースが含まれています。公開 Yocto レイヤー `meta-simaai` は引き続きリリース 2.1.3 です。公開ソースのコミットは[リリースの互換性](./release-compatibility.mdx)を参照してください。
+
 ## eLxr と Yocto {#elxr-or-yocto}
 
 ボードの立ち上げには eLxr を推奨します。meta-simaai レイヤーとその[イメージビルドマニュアル](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst)を使用して、Yocto でボードを立ち上げることもできます。どちらも同じカーネルと U-Boot のソースを同じカーネル構成でビルドするため、ドライバーやデバイスツリーの作業はそのまま引き継げます。
@@ -34,7 +36,7 @@ Modalix BSP は、Modalix DevKit、Modalix Early Access キット、および Mo
 | アップデートパッケージのビルド | まだ文書化されていません | [アップデートパッケージのビルドと適用](../deployment/update-package.mdx) |
 | セキュアブートとプロビジョニング | まだ文書化されていません | まだ文書化されていません |
 
-現時点でソースから完全なイメージをビルドする必要がある場合は Yocto を選択してください。それ以外の場合は eLxr を使用してください。
+SiMa.ai は Yocto リリースを積極的にはテストしていないため、新しいビルドには Yocto のリリース済みサポートがありません。eLxr を使用してください。Yocto は、現時点でソースから完全なイメージをビルドする必要がある場合にのみ選択し、そのイメージを自分のボードでテストしてください。
 
 ## BSP ソースでできること
 
