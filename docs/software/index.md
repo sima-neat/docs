@@ -6,9 +6,7 @@ sidebar_position: 1
 
 # Board Support Package
 
-The Board Support Package (BSP) is the low-level software that brings a SiMa.ai board
-from power-on to a usable Linux userspace. Higher-level workloads, including perception
-pipelines, ROS 2 nodes, and custom C/C++ applications, run on top of it.
+The Board Support Package (BSP) is the low-level software that brings a SiMa.ai board from power-on to a usable Linux userspace. Higher-level workloads, including perception pipelines, ROS 2 nodes, and custom C/C++ applications, run on top of it.
 
 A SiMa.ai BSP contains:
 
@@ -20,27 +18,15 @@ A SiMa.ai BSP contains:
 
 ## Modalix BSP
 
-The Modalix BSP targets the Modalix DevKit, Modalix Early Access kits, and the Modalix
-PCIe card. It is built on [eLxr](https://elxr.org/), a Debian-derived distribution.
-Userspace is managed with `apt`, so customizing Modalix images is closer to packaging
-Debian software than to writing Yocto recipes. To convert an existing Yocto DevKit to
-eLxr, see [Convert to eLxr](../reference/tech-notes/elxr-conversion.mdx).
+The Modalix BSP targets the Modalix DevKit, Modalix Early Access kits, and the Modalix PCIe card. It is built on [eLxr](https://elxr.org/), a Debian-derived distribution. Userspace is managed with `apt`, so customizing Modalix images is closer to packaging Debian software than to writing Yocto recipes. To convert an existing Yocto DevKit to eLxr, see [Convert to eLxr](../reference/tech-notes/elxr-conversion.mdx).
 
-Sources: [simaai-linux](https://github.com/SiMa-ai/simaai-linux) (kernel and device
-trees), [sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot) (U-Boot), and
-[meta-simaai](https://github.com/SiMa-ai/meta-simaai) (Yocto layer).
+Sources: [simaai-linux](https://github.com/SiMa-ai/simaai-linux) (kernel and device trees), [sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot) (U-Boot), and [meta-simaai](https://github.com/SiMa-ai/meta-simaai) (Yocto layer).
 
-The public kernel and U-Boot repositories include release 3.0 sources. The public
-`meta-simaai` Yocto layer remains at release 2.1.3. See [Release
-Compatibility](./release-compatibility.mdx) for the published source commits.
+The public kernel and U-Boot repositories include release 3.0 sources. The public `meta-simaai` Yocto layer remains at release 2.1.3. See [Release Compatibility](./release-compatibility.mdx) for the published source commits.
 
 ## eLxr or Yocto {#elxr-or-yocto}
 
-eLxr is the preferred path for board bring-up. You can also bring up a board with Yocto,
-using the meta-simaai layer and its [image build
-manual](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst).
-Both build from the same kernel and U-Boot sources with the same kernel configuration,
-so driver and device-tree work carries over.
+eLxr is the preferred path for board bring-up. You can also bring up a board with Yocto, using the meta-simaai layer and its [image build manual](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst). Both build from the same kernel and U-Boot sources with the same kernel configuration, so driver and device-tree work carries over.
 
 | Task | eLxr (preferred) | Yocto |
 | --- | --- | --- |
@@ -61,10 +47,7 @@ The sources are useful when you need to:
 - **Replace or extend the rootfs** — bake in your own application, library, or system service.
 - **Reproduce a release locally** — rebuild the exact image that ships on a DevKit for auditing or modification.
 
-To get a custom build onto your boards, see [Deploy Your
-Build](./build-from-source.mdx#deploy-your-build). [Firmware
-Update](/hardware/getting-started/firmware-update) installs the stock SiMa.ai image, not
-your own build.
+To get a custom build onto your boards, see [Deploy Your Build](./build-from-source.mdx#deploy-your-build). [Firmware Update](/hardware/getting-started/firmware-update) installs the stock SiMa.ai image, not your own build.
 
 ## Sources and Manuals
 
