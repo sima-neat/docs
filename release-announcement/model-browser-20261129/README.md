@@ -1,8 +1,8 @@
 # Model Browser update, November 29, 2026
 
-Draft announcement of the Model Browser update that follows the merge of
-`develop` into `main` in `sima-neat/models`. The page keeps `noindex` and stays
-out of the timeline in `../index.html` until it is published.
+Announcement of the Model Browser update that follows the merge of `develop`
+into `main` in `sima-neat/models`. The timeline in `../index.html` lists it as
+the latest announcement. Like the November 17 page, it keeps `noindex`.
 
 ## Where the numbers come from
 
@@ -39,5 +39,3 @@ to it for the catalog tour, reproduction and getting started.
 - Read every number again from production, and retake the screenshots.
 - Replace `assets/hero-illustration.png` with the original illustration, as
   for the November 17 page.
-- Remove `<meta name="robots" content="noindex">` and add the page to the
-  timeline in `../index.html`.
