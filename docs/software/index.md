@@ -22,6 +22,8 @@ The Modalix BSP targets the Modalix DevKit, Modalix Early Access kits, and the M
 
 Sources: [simaai-linux](https://github.com/SiMa-ai/simaai-linux) (kernel and device trees), [sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot) (U-Boot), and [meta-simaai](https://github.com/SiMa-ai/meta-simaai) (Yocto layer).
 
+The public kernel and U-Boot repositories include release 3.0 sources. The public `meta-simaai` Yocto layer remains at release 2.1.3. See [Release Compatibility](./release-compatibility.mdx) for the published source commits.
+
 ## eLxr or Yocto {#elxr-or-yocto}
 
 eLxr is the preferred path for board bring-up. You can also bring up a board with Yocto, using the meta-simaai layer and its [image build manual](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst). Both build from the same kernel and U-Boot sources with the same kernel configuration, so driver and device-tree work carries over.

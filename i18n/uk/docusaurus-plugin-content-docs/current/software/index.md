@@ -22,6 +22,8 @@ Modalix BSP призначений для Modalix DevKit, комплектів M
 
 Вихідний код: [simaai-linux](https://github.com/SiMa-ai/simaai-linux) (ядро та дерева пристроїв), [sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot) (U-Boot) і [meta-simaai](https://github.com/SiMa-ai/meta-simaai) (шар Yocto).
 
+Публічні репозиторії ядра та U-Boot містять вихідний код випуску 3.0. Публічний шар Yocto `meta-simaai` залишається на випуску 2.1.3. Опубліковані коміти див. у розділі [Сумісність випусків](./release-compatibility.mdx).
+
 ## eLxr чи Yocto {#elxr-or-yocto}
 
 Для запуску плати рекомендовано використовувати eLxr. Плату також можна запустити з Yocto за допомогою шару meta-simaai і його [посібника зі збирання образу](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst). Обидва шляхи збирають ті самі вихідні коди ядра та U-Boot з тією самою конфігурацією ядра, тому напрацювання щодо драйверів і дерева пристроїв переносяться без змін.

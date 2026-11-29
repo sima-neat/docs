@@ -1,25 +1,30 @@
 ---
-title: sima-cli を使用したアップデート
-description: ネットワーク経由で実行中の Modalix DevKit を sima-cli でアップデートします。
+title: "sima-cli を使用したアップデート"
+description: "ネットワーク経由で実行中の Modalix DevKit を sima-cli でアップデートします。"
 sidebar_position: 1
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ElxrFilesystem from '@site/src/components/ElxrFilesystem';
 
 # sima-cli を使用したアップデート
 
-DevKit が実行中で、ネットワーク経由でアクセスできる場合に、`sima-cli update` を使用します。この方法では、ファームウェアイメージをダウンロードし、DevKit でアップデートをトリガーします。
+DevKit が起動しており、ネットワーク経由でアクセスできる場合は、`sima-cli update` を使用します。この方法では、ファームウェアイメージをダウンロードして DevKit 上でアップデートを開始します。
 
 :::note
-`sima-cli update` がインストールするのは SiMa.ai の公式ビルドのみです。独自にビルドしたイメージを使用する場合は、代わりに [イメージを eMMC に書き込む](/hardware/deployment/flash-image) を参照してください。
+独自にビルドしたイメージを含む、システムイメージ全体を eMMC に直接書き込む場合は、[イメージを eMMC に書き込む](/hardware/deployment/flash-image) を参照してください。
 :::
 
 :::note
-DevKitで2.xファームウェアを実行している場合、この更新メカニズムを使用して直接3.0に移行することはできません。まず、[2.1.3 から 3.0.0 にバージョンアップします。](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0)の手順に従ってください。変換後、`sima-cli update`を使用して、eLxr 3.0から新しいリリースに更新します。
+2.x ファームウェアを実行している DevKit は、この更新方法で直接 3.0 に移行できません。まず [2.1.3 から 3.0.0 への変換](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) に従って変換してください。その後は `sima-cli update` で eLxr 3.0 から新しいリリースに更新できます。
 :::
 
-続行する前に、ホストがネットワーク経由で DevKit にアクセスできることを確認してください。以下を参照してください。
+## アップデートを開始する
+
+コマンドを実行するマシンでは、最新の `sima-cli` を使用してください。`sima-cli update --help` で利用可能なオプションを確認し、Developer Portal へのアクセスを求められた場合は `sima-cli login` を使用してください。
+
+続行する前に、ホストからネットワーク経由で DevKit にアクセスできることを確認してください。以下を参照してください。
 
 - [スタンドアロンモードのネットワーク設定](/hardware/getting-started/standalone-mode/network)
 - [PCIe モードの仮想ネットワーク設定](/hardware/getting-started/pcie-mode/virtual-network)
@@ -27,47 +32,144 @@ DevKitで2.xファームウェアを実行している場合、この更新メ�
 <Tabs groupId="sima-cli-source">
 <TabItem value="from-devkit" label="DevKit から" default>
 
-スタンドアロン DevKit 上で `sima-cli` を直接実行します。DevKit がアクティブなインターネット接続を持っていることを確認し、次を実行します。
+スタンドアロン DevKit 上で `sima-cli` を直接実行します。DevKit がインターネットに接続されていることを確認してから、次を実行してください。
 
 ```console
 modalix:~$ sima-cli update
 ```
 
-MLSoC上でYoctoLinuxを実行している場合、またはModalix上でeLxr 3.0以降を実行している場合、ご自身でイメージをダウンロードしてホストしている場合は、バージョン文字列の代わりに完全なURLを指定することもできます。これには、eLxr 3.0から新しいリリースへの更新も含まれます。
+eLxr 3.0 以降では、バージョンを指定しない場合、公開されている GA リリースが選択されます。特定のリリースを選択するには、次のように実行します。
 
 ```console
-modalix:~$ sima-cli update http://your-server/image.tar.gz
+modalix:~$ sima-cli update -v 3.0.1
+```
+
+また、公式署名済みのSWUバンドルをローカルファイルまたはHTTP(S) URLとして提供することもできます。ローカルパスとは、`sima-cli`を実行しているマシン上のファイルを指します。
+
+```console
+modalix:~$ sima-cli update /path/to/full-system.swu
+```
+
+URL を指定した更新は、Yocto Linux を実行する MLSoC と eLxr 3.0 以降を実行する Modalix の両方で利用できます。eLxr 3.0 以降では、署名付きのフルシステム `.swu` バンドルを使用してください。
+
+```console
+modalix:~$ sima-cli update https://your-server/full-system.swu
 ```
 
 </TabItem>
 <TabItem value="from-host" label="ホストマシンから">
 
 :::note
-ホストから開始されるアップデートは、MLSoC上でYocto Linuxを実行している場合、およびModalix上でeLxr 3.0以降を実行している場合にサポートされます。これには、3.0から新しいリリースへのアップデートも含まれます。Modalix上でeLxr 2.xを実行している場合は、DevKit上で直接アップデートを実行してください。3.0への移行には、上記にリンクされている変換ガイドが必要です。
+ホストから開始されるアップデートは、Yocto Linux を実行している MLSoC 上、および eLxr 3.0 以降を実行している Modalix 上でサポートされており、3.0 から新しいリリースへのアップデートも含まれます。eLxr 2.x を実行している Modalix の場合は、DevKit 上で直接アップデートを実行してください。3.0 に移行するには、まず技術ノートの [2.1.3 から 3.0.0 にバージョンアップします。](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) の手順に従ってください。
 :::
 
-ホストマシンから次のコマンドを使用します。
+ホストマシンから、このコマンドを使用してください。
 
 ```console
 sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit}
 ```
 
-このコマンドは、該当する場合、ホストに適切な Linux ドライバーバージョンもインストールします。
+PCIe ホストの場合、[PCIe ドライバーのインストール](/hardware/getting-started/pcie-mode/driver-installation) で、対応するホストドライバーの要件を確認してください。
 
-ファームウェアをダウンロードしてネットワーク上にホストしている場合は、URL を指定して、繰り返しインターネットからダウンロードすることを回避します。
+eLxr 3.0 以降の場合、ホストは署名された SWU バンドルをダウンロードし、DevKit に転送し、インストール前に転送を検証します。ホストにすでに存在するバンドルを使用する場合は、そのローカルパスを指定してください。
 
 ```console
-sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} http://your-server/image.tar.gz
+sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /path/to/full-system.swu
 ```
 
 </TabItem>
 <TabItem value="download" label="ダウンロードのみ">
 
-ファームウェアイメージをダウンロードして、手動のアップデート手順を実行する場合は、適切な Modalix ファームウェアアーカイブの URL を指定して、`sima-cli download` を実行します。
+イメージまたはSWUバンドルをインストールせずにダウンロードするには、適切な公式アーティファクトのURLを指定して、`sima-cli download`を実行します。ネットブートに使用されるブートイメージと、A/Bアップデートに使用されるSWUバンドルは、それぞれ異なる目的で使用されます。更新方法に応じて、適切なアーティファクトを選択してください。
+
+たとえば、Modalix 用の署名付き Palette SDK 3.0.1 SWU バンドルをダウンロードするには、次を実行します。これは `sima-cli update -v 3.0.1` が解決する URL と同じです。
+
+```console
+sima-cli download https://docs.sima.ai/pkg_downloads/SDK3.0.1/devkit/modalix/elxr/elxr-palette-modalix-3.0.1-agate-arm64.swu
+```
 
 </TabItem>
 </Tabs>
 
-:::note
-DevKit を **ダウングレード** するか、**最新リリースではない**ビルド (例: プレリリース版の `develop` ビルドまたは内部エンジニアリングイメージ) をインストールするには、代わりに [Net Boot Recovery](/hardware/getting-started/firmware-update/net-boot) を使用してください。これにより、DevKit がホスト上の TFTP サーバーから起動し、ターゲットイメージが eMMC に直接フラッシュされます。
+## eLxr 3.0 以降のアップデートの仕組み
+
+Palette 3.0+ eLxr イメージは **A/B システムスロット**と、オーバーレイファイルシステムである **OverlayFS** を使用します。各スロットにはベースシステムイメージが格納されます。OverlayFS は、実行中のイメージと `/data/overlay` 以下の書き込み可能なレイヤーを組み合わせます。このため、ローカルにインストールしたパッケージ、設定変更、ホームディレクトリのファイルは、再起動やイメージ更新後も保持できます。`/data` に保存されたその他のファイルは、このオーバーレイとは別です。
+
+<ElxrFilesystem />
+
+すでに eLxr 3.0 以降を導入済みの Modalix DevKit では、`sima-cli update` が署名付きのフルシステム **SWU バンドル**を検証し、**SWUpdate** で非アクティブスロットにインストールします。現在のスロットは利用可能なまま保持され、オーバーレイのクリーンアップを承認しない限り `/data` も保持されます。再起動すると新しいスロットが有効になり、ボードのヘルスサービスが起動を確認します。再起動後に `--inspect` を使用して、実行中のバージョンと起動状態を確認してください。
+
+Palette の SWU イメージには署名が付いています。既定では、`sima-cli` が [SiMa.ai の公開署名証明書](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem) をダウンロードして SWUpdate に渡し、インストール前にバンドルの署名を検証します。この証明書には、署名検証に使用する公開鍵が含まれています。
+
+書き込み可能なオーバーレイはスロット間で共有されるため、そのファイルやパッケージメタデータが新しいイメージよりも優先されることがあります。`sima-cli` が異なるイメージビルドのパッケージメタデータを検出すると、更新中にオーバーレイのクリーンアップを提案します。承認する前に必要なファイルをバックアップしてください。`/data/.overlay-backup` に保存される一覧は、パッケージとファイルのメタデータを記録しますが、**ファイルの内容は含みません**。復元用アーカイブではありません。クリーンアップを伴う更新後は、必要なソフトウェアを再インストールし、設定を再適用してください。
+
+:::caution 自動確認
+`--yes` (`-y`) を指定すると、イメージとオーバーレイのパッケージビルドの不一致が検出された場合に、オーバーレイのクリーンアップが自動的に選択されます。これにより、ローカルパッケージ、設定、認証情報、ホームディレクトリのファイルが削除されることがあります。その他の `/data` ファイルは保持されます。オーバーレイを保持するか判断する必要がある場合は、対話形式で更新してください。
 :::
+
+## スロットを検査、リセット、または切り替える
+
+これらの操作を実行するには、Modalix ファームウェアがすでに起動しており、eLxr 3.0 以降のバージョンである必要があります。DevKit 上で実行するか、ホストから `--ip {ip_address_of_the_devkit}` を追加して実行します。一度に1つの操作のみを実行し、`--inspect`、`--reset-overlay`、または `--swap` を互いに組み合わせたり、ファームウェアのバージョンやバンドルと組み合わせたりしないでください。
+
+| オプション | 目的 |
+| --- | --- |
+| `--inspect` | 両方のスロット、それぞれのバージョンと有効性、現在使用中のスロットと次回の起動に使用するスロット、保留中のアップデートとロールバックのステータス、起動回数、およびオーバーレイの概要を表示します。ファームウェアのインストール、スロットの切り替え、または再起動は行いません。|
+| `--reset-overlay` | ファームウェアをダウンロードしたり、選択したスロットを変更したりすることなく、書き込み可能なオーバーレイを削除します。クリーンなベースイメージを使用するには、すぐに再起動してください。|
+| `--swap` | ファームウェアのダウンロードやインストールを行わずに、次の起動に使用する有効な非アクティブなスロットを選択します。確認前に、現在のバージョンとターゲットバージョンを表示します。 |
+| `--dryrun` | ファームウェアのインストール、スロットの変更、またはオーバーレイのリセットを行うことなく、アップデート、オーバーレイのリセット、またはスロットの切り替えをプレビューします。`--inspect`とは併用できません。|
+| `--verbose` | 検査または更新の出力に、詳細なパッケージ比較とオーバーレイのファイル分類を追加します。|
+| `--reboot` | インストール、リセット、またはスロットの選択が正常に完了した後、再起動します。このオプションを省略した場合は、指示に従って別途再起動してください。|
+| `--signing-cert` | 独自に署名した eLxr 3.0 以降のイメージに対応する公開 PEM 証明書を、HTTP(S) URL またはローカルファイルで指定します。公式の Palette イメージでは、SiMa.ai が公開している証明書が自動的に使用されます。 |
+| `-v, --version` | インストールするリリースを選択してください。バージョンまたはバンドルを位置引数として指定することもできます。`--version` が優先されます。|
+| `--ip` | ホストからネットワーク経由でアクセス可能な DevKit をターゲットにします。|
+| `-y, --yes` | 確認プロンプトをスキップします。アップデート中に、イメージ/オーバーレイパッケージのビルドに不一致が検出された場合、オーバーレイのクリーンアップも実行します。 |
+
+### 更新前と更新後に確認する
+
+```console
+sima-cli update --inspect
+sima-cli update --ip {ip_address_of_the_devkit} --inspect --verbose
+```
+
+インストールが接続を失ったり、エラーを報告したりした場合は、再試行する前にDevKitを確認してください。インストールがすでに次の起動に使用するスロットを選択している可能性があります。再起動後、期待されるバージョンが実行されていること、および起動状態が正常であることを確認してください。
+
+### ファームウェアの更新なしに、ローカルの変更をリセットします。
+
+:::caution リセットする前にファイルをバックアップしてください。
+`--reset-overlay` は、オーバーレイ内のローカルパッケージ、ソフトウェア、設定、認証情報、およびホームディレクトリのファイルを削除します。その他の `/data` ファイルは残りますが、保存されたメタデータインベントリでは、削除されたファイルのコンテンツを復元することはできません。ネットワークおよびSSH設定は、イメージのデフォルトに戻る可能性があるため、再接続するには、デフォルトのネットワーク構成またはシリアルアクセスが必要になる場合があります。
+:::
+
+まずプレビューを行い、その後リセットして再起動してください。
+
+```console
+sima-cli update --reset-overlay --dryrun
+sima-cli update --reset-overlay --reboot
+```
+
+このコマンドは、`--yes` が指定されない限り、確認を求めます。ブート状態が保留中、不安定、または不明な場合は、リセットを拒否します。再起動後、再接続し、`sima-cli update --inspect` を実行してください。
+
+### 他のインストール済みバージョンを起動する
+
+```console
+sima-cli update --swap --dryrun
+sima-cli update --swap --reboot
+```
+
+非アクティブなスロットにすでにインストールされている利用可能なバージョンに切り替えるには、`--swap` を使用します。空または無効なスロットを選択することはできません。また、保留中または不明なブート状態も拒否されます。`--reboot` を実行しない場合、現在のシステムは別途再起動するまで実行され続けます。
+
+共有オーバーレイやその他の `/data` ファイルは、スワップ操作を通じて保持されます。オーバーレイのカスタマイズは、選択したバージョンのファイルまたはパッケージメタデータを上書きする可能性があるため、スロットの切り替えによってシステムが完全にリセットされたり、データがロールバックされたりすることはありません。
+
+完全な再フラッシュまたはリカバリーを行うには、[ネットワークブートによる復旧](/hardware/getting-started/firmware-update/net-boot) を使用します。2.x から 3.0 への移行には、引き続き [2.1.3 から 3.0.0 にバージョンアップします。](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) が必要です。
+
+## 署名証明書
+
+公式の Palette イメージでは、証明書用の追加オプションを指定せずに `sima-cli update` を実行してください。CLI は [SiMa.ai が公開している証明書](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem) を自動的にダウンロードし、SWUpdate がその証明書でインストール前にイメージの署名と完全性を検証します。
+
+独自の eLxr 3.0 以降のデバイスイメージをビルドして署名する場合は、`--signing-cert URL_OR_FILE` を使用してください。署名に対応する公開 PEM 証明書を HTTP(S) URL またはローカルファイルで指定すると、SWUpdate が独自に署名したイメージを検証できます。
+
+ローカル証明書のパスは、`sima-cli` を実行するマシン上のファイルを指します。`--ip` を指定した場合、ファイルはホストで読み込まれ、証明書は DevKit に一時的に配置されます。
+
+```console
+sima-cli update https://your-server/custom-system.swu --signing-cert https://your-server/your-signing-cert.pem
+sima-cli update --ip {ip_address_of_the_devkit} /path/to/custom-system.swu --signing-cert /path/to/your-signing-cert.pem
+```
