@@ -20,7 +20,9 @@ SiMa.ai の BSP には次のものが含まれます。
 
 Modalix BSP は、Modalix DevKit、Modalix Early Access キット、および Modalix PCIe カードを対象としています。Debian 派生のディストリビューションである [eLxr](https://elxr.org/) をベースに構築されています。ユーザー空間は `apt` で管理されるため、Modalix イメージのカスタマイズは、Yocto レシピの作成よりも Debian ソフトウェアのパッケージングに近い作業になります。既存の Yocto DevKit を eLxr に変換するには、[eLxr に変換](../reference/tech-notes/elxr-conversion.mdx)を参照してください。
 
-ソース：[simaai-linux](https://github.com/SiMa-ai/simaai-linux)（カーネルとデバイスツリー）、[sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot)（U-Boot）、および [meta-simaai](https://github.com/SiMa-ai/meta-simaai)（Yocto レイヤー）。これらのリポジトリはリリース 2.1.3 までです。リリース 3.0.0 のソースは、まだ公開されていません。
+ソース：[simaai-linux](https://github.com/SiMa-ai/simaai-linux)（カーネルとデバイスツリー）、[sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot)（U-Boot）、および [meta-simaai](https://github.com/SiMa-ai/meta-simaai)（Yocto レイヤー）。
+
+公開されているカーネルと U-Boot のリポジトリには、リリース 3.0 のソースが含まれています。公開 Yocto レイヤー `meta-simaai` は引き続きリリース 2.1.3 です。公開ソースのコミットは[リリースの互換性](./release-compatibility.mdx)を参照してください。
 
 ## eLxr と Yocto {#elxr-or-yocto}
 

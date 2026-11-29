@@ -11,8 +11,13 @@ U-Boot repositories. To rebuild a component that matches the image on your board
 check out the commit for that release before you build. See
 [Build the BSP from Source](./build-from-source.mdx).
 
-The public repositories stop at release 2.1.3. The sources for release 3.0.0 are
-not published yet, so the table has no row for it.
+Release 3.0 sources are published for the
+[kernel](https://github.com/SiMa-ai/simaai-linux/commit/ebe701d959f804fad6eaebd2ec064332487407dc)
+and
+[U-Boot](https://github.com/SiMa-ai/sima-ai-uboot/commit/661d3ceddabc5226a5b87638c198a6ecb2acc957).
+The table below retains the 2.x source mappings; mappings for individual 3.0.x firmware
+releases have not been verified here. The public `meta-simaai` Yocto layer remains at
+release 2.1.3.
 
 ## Kernel and U-Boot by Release
 
@@ -30,9 +35,7 @@ The 2.1.0 kernel row points to the build fix that followed the release commit
 
 - The repositories have no release tags. Each release is a single commit on
   `master`, titled `SiMa.AI Release <version>`.
-- `master` holds the latest published release, 2.1.3. Building it for a board that runs an
-  older release gives you a kernel or bootloader that does not match that board's
-  root filesystem and modules.
+- `master` now contains the published 3.0 sources. Use a release-specific commit for an older board; building the latest sources can produce a kernel or bootloader that does not match its root filesystem and modules.
 - Find the release on a running board with `cat /etc/buildinfo`.
 
 To check out a release:

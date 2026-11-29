@@ -1,6 +1,7 @@
 ---
 title: Device Trees and Overlays
-description: Select a device-tree overlay that ships with the release or write your own, load it at boot, and check that the driver binds.
+description: Select a device-tree overlay that ships with the release or write your own,
+load it at boot, and check that the driver binds.
 sidebar_position: 4
 ---
 
@@ -17,10 +18,10 @@ This page is written from the kernel and U-Boot sources for platform release
 2.1.3 and from the other guides on this site. The steps have not been run on a
 board as they are written here.
 
-The public sources stop at release 2.1.3. The sources for release 3.0.0 are not
-published yet. In release 3.0.0, the overlays are in `/boot`, and the U-Boot
-environment is on a read-only mount. See
-[MIPI Camera Interfaces](../getting-started/standalone-mode/mipi-camera-interfaces.mdx).
+The kernel and U-Boot sources for release 3.0 are public; these steps remain based on
+release 2.1.3. In release 3.0, the overlays are in `/boot`, and the U-Boot environment
+is on a read-only mount. See [MIPI Camera
+Interfaces](../getting-started/standalone-mode/mipi-camera-interfaces.mdx).
 :::
 
 ## How the Board Loads a Device Tree {#how-it-loads}
@@ -40,7 +41,8 @@ in the kernel documentation.
 
 The release has overlays for the supported cameras and for PCIe and flash
 configurations. Their sources are in the
-[overlays directory](https://github.com/SiMa-ai/simaai-linux/tree/65aba29989da02d7612da5484dbbcd50643fdd60/arch/arm64/boot/dts/simaai/overlays)
+[overlays
+directory](https://github.com/SiMa-ai/simaai-linux/tree/65aba29989da02d7612da5484dbbcd50643fdd60/arch/arm64/boot/dts/simaai/overlays)
 of the kernel tree.
 
 1. List the overlays on the board:
