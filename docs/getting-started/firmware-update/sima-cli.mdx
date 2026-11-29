@@ -19,6 +19,22 @@ Use `sima-cli update` when the DevKit is running and reachable over the network.
 DevKits running 2.x firmware cannot use this update mechanism to move directly to 3.0. Follow [Convert from 2.1.3 to 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) once. After conversion, use `sima-cli update` to update from eLxr 3.0 to a newer release.
 :::
 
+## How eLxr 3.0 and Later Updates Work
+
+The Palette image uses **A/B system slots** and **OverlayFS**, an overlay filesystem. Each slot holds a base system image. OverlayFS combines the running image with a writable layer under `/data/overlay`, so locally installed packages, configuration changes, and home-directory files can persist across reboots and image updates. Other files stored in `/data` are separate from this overlay.
+
+On a Modalix DevKit already provisioned with eLxr 3.0 or later, `sima-cli update` verifies a signed full-system **SWU bundle** and uses **SWUpdate** to install it into the inactive slot. The current slot remains available, and `/data` is preserved unless you approve overlay cleanup. Reboot to activate the new slot; the board's health service then confirms the boot. Use `--inspect` after reboot to check the running version and boot status.
+
+Because the writable overlay is shared across slots, its files and package metadata can override the newly installed image. If `sima-cli` detects package metadata from a different image build, it offers to clean the overlay during the update. Back up needed files before accepting. The inventory saved under `/data/.overlay-backup` records packages and file metadata, **not file contents**; it is not a restore archive. Reinstall required software and reapply settings after a clean-overlay update.
+
+:::caution Automatic confirmation
+With `--yes` (`-y`), a detected image/overlay package-build mismatch selects overlay cleanup automatically. This can remove local packages, settings, credentials, and home-directory files. Other `/data` files are retained. Review the update interactively if you need to decide whether to keep the overlay.
+:::
+
+## Start an Update
+
+Use the latest `sima-cli` on the machine where you run the commands. Run `sima-cli update --help` to check the available options, and use `sima-cli login` if prompted for Developer Portal access.
+
 Before you continue, confirm that the host can reach the DevKit over the network. See:
 
 - [Standalone Mode Network Setup](/hardware/getting-started/standalone-mode/network)
@@ -33,17 +49,29 @@ Run `sima-cli` directly on the standalone DevKit. Make sure the DevKit has an ac
 modalix:~$ sima-cli update
 ```
 
-On MLSoC running Yocto Linux and on Modalix running eLxr 3.0 or later, you may also specify a full URL instead of a version string if you have downloaded and hosted the image yourself. This includes updating from eLxr 3.0 to a newer release.
+On eLxr 3.0 or later, omitting the version selects the published GA release. To select a release explicitly, run:
 
 ```console
-modalix:~$ sima-cli update http://your-server/image.tar.gz
+modalix:~$ sima-cli update -v 3.0.0
+```
+
+You can also provide an official signed SWU bundle as a local file or an HTTP(S) URL. A local path refers to a file on the machine running `sima-cli`.
+
+```console
+modalix:~$ sima-cli update /path/to/full-system.swu
+```
+
+On MLSoC running Yocto Linux, provide the appropriate firmware archive URL instead.
+
+```console
+modalix:~$ sima-cli update https://your-server/image.tar.gz
 ```
 
 </TabItem>
 <TabItem value="from-host" label="From Host Machine">
 
 :::note
-Host-initiated updates are supported on MLSoC running Yocto Linux and on Modalix running eLxr 3.0 or later, including updates from 3.0 to a newer release. For Modalix running eLxr 2.x, perform the update directly on the DevKit; moving to 3.0 requires the conversion guide linked above.
+Host-initiated updates are supported on MLSoC running Yocto Linux and on Modalix running eLxr 3.0 or later, including updates from 3.0 to a newer release. For Modalix running eLxr 2.x, perform the update directly on the DevKit; to move to 3.0, follow [Convert from 2.1.3 to 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) in Technical Notes first.
 :::
 
 Use this command from the host machine:
@@ -52,22 +80,71 @@ Use this command from the host machine:
 sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit}
 ```
 
-This command also installs the appropriate Linux driver version on the host, if applicable.
+For PCIe hosts, check the matching host driver requirements in [PCIe Driver Installation](/hardware/getting-started/pcie-mode/driver-installation).
 
-If you have downloaded the firmware and hosted it on your network, provide the URL to avoid repeated Internet downloads.
+For eLxr 3.0 or later, the host downloads the signed SWU bundle, transfers it to the DevKit, and verifies the transfer before installation. To use a bundle already on the host, provide its local path:
 
 ```console
-sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} http://your-server/image.tar.gz
+sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /path/to/full-system.swu
 ```
 
 </TabItem>
 <TabItem value="download" label="Download only">
 
-To download only the firmware image for manual update steps, run `sima-cli download` with the URL of the appropriate Modalix firmware archive.
+To download an image or SWU bundle without installing it, run `sima-cli download` with the URL of the appropriate official artifact. A boot image used for netboot and an SWU bundle used for A/B updates serve different purposes; choose the artifact for your update method.
 
 </TabItem>
 </Tabs>
 
-:::note
-To **downgrade** the DevKit or install a build that is **not the latest release** (e.g. a pre-release `develop` build or an internal engineering image), use [Net Boot Recovery](/hardware/getting-started/firmware-update/net-boot) instead. It boots the DevKit from a TFTP server on the host and flashes the target image directly to eMMC.
+## Inspect, Reset, or Switch Slots
+
+These operations require Modalix firmware already running eLxr 3.0 or later. Run them on the DevKit, or add `--ip {ip_address_of_the_devkit}` from the host. Use one operation at a time; do not combine `--inspect`, `--reset-overlay`, or `--swap` with each other or with a firmware version or bundle.
+
+| Option | Purpose |
+| --- | --- |
+| `--inspect` | Show both slots, their versions and validity, the running and next-boot slots, pending-update and rollback status, boot count, and an overlay overview. Does not install firmware, switch slots, or reboot. |
+| `--reset-overlay` | Remove the writable overlay without downloading firmware or changing the selected slot. Reboot promptly to use the clean base image. |
+| `--swap` | Select the valid inactive slot for the next boot without downloading or installing firmware. Shows the current and target versions before confirmation. |
+| `--dryrun` | Preview an update, overlay reset, or slot swap without installing firmware, changing slots, or resetting the overlay. Cannot be combined with `--inspect`. |
+| `--verbose` | Add detailed package comparisons and overlay file categories to inspection or update output. |
+| `--reboot` | Reboot after a successful installation, reset, or slot selection. Without it, reboot separately when instructed. |
+| `-v, --version` | Select the release to install. A version or bundle can also be supplied as a positional argument; `--version` takes precedence. |
+| `--ip` | Target a network-reachable DevKit from the host. |
+| `-y, --yes` | Skip confirmation prompts. During an update, this also accepts overlay cleanup when an image/overlay package-build mismatch is detected. |
+
+### Inspect Before and After Updating
+
+```console
+sima-cli update --inspect
+sima-cli update --ip {ip_address_of_the_devkit} --inspect --verbose
+```
+
+If an installation loses its connection or reports an error, inspect the DevKit before retrying. An installation may already have selected a slot for the next boot. After reboot, check that the expected version is running and boot health is confirmed.
+
+### Reset Local Changes Without Updating Firmware
+
+:::caution Back up files before resetting
+`--reset-overlay` removes local packages, software, settings, credentials, and home-directory files in the overlay. Other `/data` files remain, but the saved metadata inventory cannot restore deleted file contents. Network and SSH settings may return to image defaults, so reconnecting may require the default network configuration or serial access.
 :::
+
+Preview first, then reset and reboot:
+
+```console
+sima-cli update --reset-overlay --dryrun
+sima-cli update --reset-overlay --reboot
+```
+
+The command asks for confirmation unless `--yes` is supplied. It refuses to reset when the boot state is pending, unhealthy, or unknown. After reboot, reconnect and run `sima-cli update --inspect`.
+
+### Boot the Other Installed Version
+
+```console
+sima-cli update --swap --dryrun
+sima-cli update --swap --reboot
+```
+
+Use `--swap` to return to an available version already installed in the inactive slot. A blank or invalid slot cannot be selected; pending or unknown boot states are also refused. Without `--reboot`, the current system keeps running until you reboot separately.
+
+The shared overlay and other `/data` files persist through a swap. Overlay customizations may override files or package metadata in the selected version, so a slot swap does not restore a clean system or roll back your data.
+
+For a full reflash or recovery, use [Net Boot Recovery](/hardware/getting-started/firmware-update/net-boot). Moving from 2.x to 3.0 still requires [Convert from 2.1.3 to 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0).
