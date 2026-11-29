@@ -18,7 +18,7 @@ until the merge, so read every number again from the
 | headline results | the Performance and Accuracy sections of each model page, for the variant named on the tile |
 | YOLO nano chart, November 29 | the Table view, W8A8 |
 | YOLO nano chart, November 17 | the Nov 17 announcement for the three detectors, and the `main` catalog's performance results for the three OBB models |
-| why the YOLO nano models got faster | a DevKit on firmware 3.0.0 running the same YOLOv8n MPK on Neat 0.6.1 (1,002 inferences/s, frame resize the slowest stage) and on Neat 0.6.2 (1,617 inferences/s, MLA-bound) |
+| why the YOLO nano models got faster | a DevKit on firmware 3.0.0 running the same YOLOv8n MPK on Neat 0.6.1 (1,002 inferences/s, the CVU frame resize the slowest stage) and on Neat 0.6.2 (1,617 inferences/s, MLA-bound) |
 | speculative decoding chart | each model's GSM8K workload in its performance result; the Table view shows the range across prompt sets |
 | Platform 3.0.1, Neat Core 0.6.2, Model Compiler 3.0.1.0 | the Platform, Neat Core and Compiler filters |
 | DevKit 1 GHz, 1.4 GHz, 16 GB | the DevKit card in Performance details |
