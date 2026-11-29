@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 624" width="1440" height="624" role="img" aria-labelledby="elxr3-en-title elxr3-en-desc" lang="en">
+<title id="elxr3-en-title">Palette 3.0+ eLxr filesystem</title>
+<desc id="elxr3-en-desc">Logical Palette 3.0+ eLxr layout: OverlayFS combines the running slot A base image with the shared writable overlay under /data. A signed SWU updates inactive slot B. Other persistent data is stored separately from the overlay.</desc>
+<defs>
+  <linearGradient id="topAccent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A4CC2D"/><stop offset="0.5" stop-color="#C0E8DB"/><stop offset="1" stop-color="#76A9F0"/></linearGradient>
+  <linearGradient id="sdkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E9FF"/><stop offset="1" stop-color="#EEF6FF"/></linearGradient>
+  <clipPath id="slotsClip"><rect x="48" y="280" width="720" height="236" rx="24"/></clipPath>
+  <clipPath id="dataClip"><rect x="832" y="280" width="560" height="236" rx="24"/></clipPath>
+  <filter id="softShadow" x="-8%" y="-12%" width="116%" height="132%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#17314B" flood-opacity="0.08"/></filter>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--subtle)"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--blue)"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--green)"/></marker>
+</defs>
+<style>
+  :root { color-scheme: light dark; --bg-start:#ffffff; --bg-end:#f4f8fb; --panel:#ffffff; --panel-soft:#f8fbff; --panel-alt:#f6fbf7; --border:#d9e5ef; --sdk-border:#76a9f0; --devkit-border:#b8d9bd; --text:#07120f; --muted:#334254; --subtle:#667484; --blue:#0969da; --green:#2f7d43; --icon-bg-blue:#edf4ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg-start:#07131e; --bg-end:#102335; --panel:#102033; --panel-soft:#13283d; --panel-alt:#142b27; --border:#28435c; --sdk-border:#5d94dc; --devkit-border:#5e9a69; --text:#f4f8ff; --muted:#d3dfeb; --subtle:#9eb0c2; --blue:#7bb3ff; --green:#8fd8a0; --icon-bg-blue:#183250; } }
+  text { font-family:'Avenir Next','Segoe UI',Arial,sans-serif; fill:var(--text); font-weight:400; }
+  .muted { fill:var(--muted); }
+  .small { fill:var(--subtle); }
+  .blue { fill:var(--blue); }
+  .green { fill:var(--green); }
+  .mono { font-family:'IBM Plex Mono',Consolas,monospace; }
+</style>
+<rect width="1440" height="624" rx="30" fill="var(--bg-start)"/>
+<rect width="1440" height="624" rx="30" fill="var(--bg-end)" opacity="0.34"/>
+<circle cx="104" cy="84" r="76" fill="#76A9F0" opacity="0.06"/>
+<circle cx="1312" cy="548" r="64" fill="#8FD8A0" opacity="0.08"/>
+<!-- Paired storage panels use the same blue/green treatments as the SDK stack. -->
+<rect x="48" y="280" width="720" height="236" rx="24" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5" filter="url(#softShadow)"/>
+<rect x="48" y="280" width="720" height="6" fill="url(#topAccent)" clip-path="url(#slotsClip)"/>
+<rect x="832" y="280" width="560" height="236" rx="24" fill="var(--panel)" stroke="var(--devkit-border)" stroke-width="1.5" filter="url(#softShadow)"/>
+<rect x="832" y="280" width="560" height="6" fill="url(#topAccent)" clip-path="url(#dataClip)"/>
+<!-- Each input connector has one right-angle bend and enters the root from its side. -->
+<path d="M368 336 V144 H448" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrow-accent)"/>
+<path d="M1088 336 V144 H992" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow-link)"/>
+<path d="M576 288 V336" fill="none" stroke="var(--subtle)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="448" y="112" width="544" height="84" rx="18" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5"/>
+<rect x="448" y="216" width="256" height="72" rx="18" fill="var(--panel-soft)" stroke="var(--sdk-border)" stroke-width="1.5"/>
+<rect x="72" y="336" width="312" height="152" rx="14" fill="var(--icon-bg-blue)" stroke="var(--sdk-border)" stroke-width="1.5"/>
+<rect x="408" y="336" width="336" height="152" rx="14" fill="var(--panel-soft)" stroke="var(--border)" stroke-width="1.5"/>
+<rect x="856" y="336" width="256" height="152" rx="14" fill="var(--panel-alt)" stroke="var(--devkit-border)" stroke-width="1.5"/>
+<rect x="1136" y="336" width="232" height="152" rx="14" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5"/>
+
+<text x="720" y="44" font-size="32" font-weight="500" class="" text-anchor="middle">Palette 3.0+ eLxr filesystem</text>
+<text x="720" y="80" font-size="17" font-weight="400" class="muted" text-anchor="middle">Example: slot A is running; slot B is the update target.</text>
+<text x="720" y="144" font-size="22" font-weight="500" class="" text-anchor="middle">What the running system sees  /</text>
+<text x="720" y="176" font-size="16" font-weight="400" class="muted" text-anchor="middle">OverlayFS combines the selected base + writable changes</text>
+<text x="72" y="316" font-size="22" font-weight="500" class="" text-anchor="start">A/B base images</text>
+<text x="856" y="316" font-size="24" font-weight="500" class="mono" text-anchor="start">/data</text>
+<text x="1368" y="316" font-size="15" font-weight="400" class="small" text-anchor="end">Shared by both slots</text>
+<text x="96" y="364" font-size="14" font-weight="500" class="blue" text-anchor="start">RUNNING</text>
+<text x="96" y="396" font-size="24" font-weight="500" class="" text-anchor="start">Slot A</text>
+<text x="96" y="428" font-size="17" font-weight="400" class="muted" text-anchor="start">Base system image</text>
+<text x="432" y="364" font-size="14" font-weight="500" class="small" text-anchor="start">INACTIVE</text>
+<text x="432" y="396" font-size="24" font-weight="500" class="" text-anchor="start">Slot B</text>
+<text x="432" y="428" font-size="17" font-weight="400" class="muted" text-anchor="start">Base system image</text>
+<text x="96" y="460" font-size="15" font-weight="400" class="mono small" text-anchor="start">/oldroot</text>
+<text x="432" y="460" font-size="15" font-weight="400" class="small" text-anchor="start">Next update target</text>
+<text x="576" y="244" font-size="20" font-weight="500" class="" text-anchor="middle">Signed SWU</text>
+<text x="576" y="272" font-size="15" font-weight="400" class="mono small" text-anchor="middle">sima-cli update</text>
+<text x="872" y="372" font-size="18" font-weight="500" class="" text-anchor="start">Writable overlay</text>
+<text x="872" y="400" font-size="15" font-weight="400" class="mono small" text-anchor="start">/data/overlay/upper</text>
+<text x="872" y="432" font-size="17" font-weight="400" class="muted" text-anchor="start">Packages · settings</text>
+<text x="872" y="456" font-size="17" font-weight="400" class="muted" text-anchor="start">Home-directory files</text>
+<text x="1152" y="372" font-size="18" font-weight="500" class="" text-anchor="start">Other persistent files</text>
+<text x="1152" y="400" font-size="15" font-weight="400" class="mono small" text-anchor="start">/data/…</text>
+<text x="1152" y="428" font-size="15" font-weight="400" class="small" text-anchor="start">outside the overlay</text>
+<text x="1152" y="456" font-size="15" font-weight="400" class="small" text-anchor="start">Datasets · app data</text>
+<text x="720" y="560" font-size="17" font-weight="400" class="muted" text-anchor="middle">After update + reboot: Slot B supplies the base image. The same overlay is applied. Slot A remains available.</text>
+<text x="720" y="596" font-size="15" font-weight="400" class="small" text-anchor="middle">Shared overlay changes can override files in either base image.</text>
+</svg>
