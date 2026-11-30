@@ -22,6 +22,8 @@ Modalix BSP는 Modalix DevKit, Modalix 얼리 액세스 키트 및 Modalix PCIe 
 
 소스: [simaai-linux](https://github.com/SiMa-ai/simaai-linux)(커널 및 디바이스 트리), [sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot)(U-Boot), [meta-simaai](https://github.com/SiMa-ai/meta-simaai)(Yocto 레이어).
 
+공개 커널 및 U-Boot 저장소에는 릴리스 3.0 소스가 포함되어 있습니다. 공개 `meta-simaai` Yocto 레이어는 여전히 릴리스 2.1.3입니다. 공개 소스 커밋은 [릴리스 호환성](./release-compatibility.mdx)을 참조하세요.
+
 ## eLxr 또는 Yocto {#elxr-or-yocto}
 
 보드 브링업에는 eLxr를 권장합니다. meta-simaai 레이어와 해당 [이미지 빌드 매뉴얼](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst)을 사용하여 Yocto로 보드를 브링업할 수도 있습니다. 두 경로 모두 동일한 커널 및 U-Boot 소스를 동일한 커널 구성으로 빌드하므로, 드라이버와 디바이스 트리 작업은 그대로 이어서 사용할 수 있습니다.
@@ -34,7 +36,7 @@ Modalix BSP는 Modalix DevKit, Modalix 얼리 액세스 키트 및 Modalix PCIe 
 | 업데이트 패키지 빌드 | 아직 문서화되지 않음 | [업데이트 패키지 빌드 및 적용](../deployment/update-package.mdx) |
 | 보안 부팅 및 프로비저닝 | 아직 문서화되지 않음 | 아직 문서화되지 않음 |
 
-지금 소스에서 전체 이미지를 빌드해야 한다면 Yocto를 선택하십시오. 그렇지 않으면 eLxr를 사용하십시오.
+SiMa.ai는 Yocto 릴리스를 적극적으로 테스트하지 않으므로, 최신 빌드에는 릴리스된 Yocto 지원이 없습니다. eLxr를 사용하십시오. 지금 소스에서 전체 이미지를 빌드해야 하는 경우에만 Yocto를 선택하고, 그 이미지를 직접 보드에서 테스트하십시오.
 
 ## BSP 소스로 할 수 있는 작업
 

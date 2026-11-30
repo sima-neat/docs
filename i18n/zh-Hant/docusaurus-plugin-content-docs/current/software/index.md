@@ -22,6 +22,8 @@ Modalix BSP 適用於 Modalix DevKit、Modalix 搶先體驗版套件以及 Modal
 
 原始碼：[simaai-linux](https://github.com/SiMa-ai/simaai-linux)（核心與 device tree）、[sima-ai-uboot](https://github.com/SiMa-ai/sima-ai-uboot)（U-Boot）以及 [meta-simaai](https://github.com/SiMa-ai/meta-simaai)（Yocto layer）。
 
+公開的核心與 U-Boot 儲存庫已包含版本 3.0 的原始碼。公開的 `meta-simaai` Yocto layer 仍停留在版本 2.1.3。已公開的原始碼 commit 請參閱[版本相容性](./release-compatibility.mdx)。
+
 ## eLxr 或 Yocto {#elxr-or-yocto}
 
 電路板硬體啟動建議採用 eLxr。您也可以使用 meta-simaai layer 及其[映像檔建置手冊](https://github.com/SiMa-ai/meta-simaai/blob/master/documentation/build-manual.rst)，以 Yocto 進行硬體啟動。兩者皆以相同的核心設定，從相同的核心與 U-Boot 原始碼建置，因此驅動程式與 device tree 的工作成果可以直接沿用。
@@ -34,7 +36,7 @@ Modalix BSP 適用於 Modalix DevKit、Modalix 搶先體驗版套件以及 Modal
 | 建置更新套件 | 尚未提供文件 | [建置與套用更新套件](../deployment/update-package.mdx) |
 | 安全開機與佈建 | 尚未提供文件 | 尚未提供文件 |
 
-如果您現在就需要從原始碼建置完整映像檔，請選擇 Yocto；否則請使用 eLxr。
+SiMa.ai 目前並未積極測試 Yocto 版本，因此較新的建置沒有已發布的 Yocto 支援。請使用 eLxr。只有在您現在就需要從原始碼建置完整映像檔時才選擇 Yocto，並請自行在電路板上測試該映像檔。
 
 ## BSP 原始碼的用途
 

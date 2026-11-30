@@ -6,29 +6,18 @@ sidebar_position: 1
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ElxrFilesystem from '@site/src/components/ElxrFilesystem';
 
 # 使用 sima-cli 更新
 
 當 DevKit 正在運作且可透過網路存取時，請使用 `sima-cli update`。此方法會下載韌體映像並在 DevKit 上啟動更新。
 
 :::note
-`sima-cli update` 會安裝 SiMa.ai 官方建置。若使用自行建置的映像，請參閱[將映像寫入 eMMC](/hardware/deployment/flash-image)。
+若要將完整系統映像直接寫入 eMMC，包括自行建置的映像，請參閱[將映像寫入 eMMC](/hardware/deployment/flash-image)。
 :::
 
 :::note
 執行 2.x 韌體的 DevKit 無法使用此更新機制直接轉換至 3.0。請先依照[從 2.1.3 轉換至 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) 的步驟進行一次轉換。轉換後，即可使用 `sima-cli update` 從 eLxr 3.0 更新至較新的版本。
-:::
-
-## eLxr 3.0 及更新版本的更新設計
-
-Palette 映像使用 **A/B 系統插槽**與覆蓋檔案系統 **OverlayFS**。每個插槽都儲存一份基礎系統映像。OverlayFS 將運作中的映像與 `/data/overlay` 下的可寫入層結合，因此本機安裝的套件、設定變更和家目錄檔案可在重新啟動及映像更新後保留。儲存在 `/data` 的其他檔案與此覆蓋層分開。
-
-在已佈建 eLxr 3.0 或更新版本的 Modalix DevKit 上，`sima-cli update` 會驗證已簽署的完整系統 **SWU 套件包**，再透過 **SWUpdate** 將其安裝至非作用中插槽。目前的插槽仍可使用，且除非您同意清理覆蓋層，否則會保留 `/data`。重新啟動後，新插槽才會啟用，接著由開發板的健康檢查服務確認開機狀態。重新啟動後，請使用 `--inspect` 檢查執行中的版本和開機狀態。
-
-可寫入的覆蓋層由兩個插槽共用，因此其中的檔案與套件中繼資料可能覆寫新安裝的映像。若 `sima-cli` 偵測到來自不同映像建置的套件中繼資料，就會在更新時提供清理覆蓋層的選項。接受前請先備份所需檔案。儲存在 `/data/.overlay-backup` 的清冊會記錄套件與檔案中繼資料，**不包含檔案內容**，因此不是可還原的封存檔。清理覆蓋層並更新後，請重新安裝必要的軟體並重新套用設定。
-
-:::caution 自動確認
-使用 `--yes` (`-y`) 時，若偵測到映像與覆蓋層的套件建置不一致，便會自動選擇清理覆蓋層。這可能移除本機套件、設定、憑證資料和家目錄檔案。其他 `/data` 檔案會保留。若需要決定是否保留覆蓋層，請以互動方式檢視更新。
 :::
 
 ## 開始更新
@@ -52,7 +41,7 @@ modalix:~$ sima-cli update
 在 eLxr 3.0 或更高版本中，省略版本號會選擇已發布的正式版本。若要明確選擇特定版本，請執行：
 
 ```console
-modalix:~$ sima-cli update -v 3.0.0
+modalix:~$ sima-cli update -v 3.0.1
 ```
 
 您也可以提供官方簽署的 SWU 封裝，作為本機檔案或 HTTP(S) URL。本機路徑是指在執行 `sima-cli` 的機器上的檔案。
@@ -61,10 +50,10 @@ modalix:~$ sima-cli update -v 3.0.0
 modalix:~$ sima-cli update /path/to/full-system.swu
 ```
 
-在執行 Yocto Linux 的 MLSoC 上，請提供適當的韌體檔案壓縮包 URL。
+透過 URL 更新同時適用於執行 Yocto Linux 的 MLSoC，以及執行 eLxr 3.0 或更新版本的 Modalix。對於 eLxr 3.0 或更新版本，請使用已簽署的完整系統 `.swu` 套件包：
 
 ```console
-modalix:~$ sima-cli update https://your-server/image.tar.gz
+modalix:~$ sima-cli update https://your-server/full-system.swu
 ```
 
 </TabItem>
@@ -93,8 +82,30 @@ sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /
 
 若要下載映像檔或 SWU 封包，而無需安裝，請執行 `sima-cli download`，並提供對應的官方成品 URL。用於網路啟動的啟動映像檔和用於 A/B 更新的 SWU 封包用途不同；請根據您的更新方法選擇相應的成品。
 
+例如，若要下載適用於 Modalix 的已簽署 Palette SDK 3.0.1 SWU 套件包，請執行下列命令。此 URL 與 `sima-cli update -v 3.0.1` 解析出的 URL 相同：
+
+```console
+sima-cli download https://docs.sima.ai/pkg_downloads/SDK3.0.1/devkit/modalix/elxr/elxr-palette-modalix-3.0.1-agate-arm64.swu
+```
+
 </TabItem>
 </Tabs>
+
+## eLxr 3.0 及更新版本的更新設計
+
+Palette 3.0+ eLxr 映像使用 **A/B 系統插槽**與覆蓋檔案系統 **OverlayFS**。每個插槽都儲存一份基礎系統映像。OverlayFS 將運作中的映像與 `/data/overlay` 下的可寫入層結合，因此本機安裝的套件、設定變更和家目錄檔案可在重新啟動及映像更新後保留。儲存在 `/data` 的其他檔案與此覆蓋層分開。
+
+<ElxrFilesystem />
+
+在已佈建 eLxr 3.0 或更新版本的 Modalix DevKit 上，`sima-cli update` 會驗證已簽署的完整系統 **SWU 套件包**，再透過 **SWUpdate** 將其安裝至非作用中插槽。目前的插槽仍可使用，且除非您同意清理覆蓋層，否則會保留 `/data`。重新啟動後，新插槽才會啟用，接著由開發板的健康檢查服務確認開機狀態。重新啟動後，請使用 `--inspect` 檢查執行中的版本和開機狀態。
+
+Palette SWU 映像具有數位簽章。預設情況下，`sima-cli` 會下載 [SiMa.ai 公開簽章憑證](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem)，並提供給 SWUpdate，以在安裝前驗證套件包的簽章。此憑證包含用於簽章驗證的公開金鑰。
+
+可寫入的覆蓋層由兩個插槽共用，因此其中的檔案與套件中繼資料可能覆寫新安裝的映像。若 `sima-cli` 偵測到來自不同映像建置的套件中繼資料，就會在更新時提供清理覆蓋層的選項。接受前請先備份所需檔案。儲存在 `/data/.overlay-backup` 的清冊會記錄套件與檔案中繼資料，**不包含檔案內容**，因此不是可還原的封存檔。清理覆蓋層並更新後，請重新安裝必要的軟體並重新套用設定。
+
+:::caution 自動確認
+使用 `--yes` (`-y`) 時，若偵測到映像與覆蓋層的套件建置不一致，便會自動選擇清理覆蓋層。這可能移除本機套件、設定、憑證資料和家目錄檔案。其他 `/data` 檔案會保留。若需要決定是否保留覆蓋層，請以互動方式檢視更新。
+:::
 
 ## 檢查、重設或切換插槽。
 
@@ -108,6 +119,7 @@ sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /
 | `--dryrun` | 預覽更新、覆蓋層重設或插槽切換，不安裝韌體、變更插槽或重設覆蓋層。無法與 `--inspect` 併用。 |
 | `--verbose` | 在檢查或更新輸出中加入詳細套件比較與覆蓋層檔案分類。 |
 | `--reboot` | 成功安裝、重設或選擇插槽後重新啟動。省略此選項時，請依指示另行重新啟動。 |
+| `--signing-cert` | 對於自行簽署的 eLxr 3.0 以上映像，以 HTTP(S) URL 或本機檔案提供對應的公開 PEM 憑證。官方 Palette 映像會自動使用 SiMa.ai 託管的憑證。 |
 | `-v, --version` | 選擇要安裝的版本。也可將版本或套件包作為位置參數；`--version` 優先。 |
 | `--ip` | 從主機指定可透過網路存取的 DevKit。 |
 | `-y, --yes` | 略過確認提示。更新時若偵測到映像與覆蓋層的套件建置不一致，也會接受覆蓋層清理。 |
@@ -148,3 +160,16 @@ sima-cli update --swap --reboot
 共用覆蓋層和其他 `/data` 檔案會在切換過程中保留。覆蓋層的自訂設定可能會覆寫選定版本中的檔案或套件中繼資料，因此插槽切換不會還原到乾淨的系統或將您的資料還原。
 
 若要進行完整的重新燒錄或復原，請使用 [網路開機恢復](/hardware/getting-started/firmware-update/net-boot)。從 2.x 升級到 3.0 仍然需要 [從 2.1.3 升級到 3.0.0](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0)。
+
+## 簽章憑證
+
+對於官方 Palette 映像，直接執行 `sima-cli update`，不必額外指定憑證選項。CLI 會自動下載 [SiMa.ai 託管的公開憑證](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem)，由 SWUpdate 在安裝前驗證映像的簽章與完整性。
+
+當您自行建置並簽署 eLxr 3.0 以上的裝置映像時，請使用 `--signing-cert URL_OR_FILE`。提供與簽章相符的公開 PEM 憑證，可使用 HTTP(S) URL 或本機檔案，讓 SWUpdate 驗證您自行簽署的映像。
+
+本機憑證路徑是指執行 `sima-cli` 的電腦上的檔案。使用 `--ip` 時，檔案會在主機上讀取，憑證則暫存於 DevKit。
+
+```console
+sima-cli update https://your-server/custom-system.swu --signing-cert https://your-server/your-signing-cert.pem
+sima-cli update --ip {ip_address_of_the_devkit} /path/to/custom-system.swu --signing-cert /path/to/your-signing-cert.pem
+```

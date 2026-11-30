@@ -11,6 +11,8 @@ sidebar_position: 3
 릴리스의 커밋을 체크아웃하십시오.
 [소스에서 BSP 빌드](./build-from-source.mdx)를 참조하십시오.
 
+릴리스 3.0의 [커널](https://github.com/SiMa-ai/simaai-linux/commit/ebe701d959f804fad6eaebd2ec064332487407dc) 및 [U-Boot](https://github.com/SiMa-ai/sima-ai-uboot/commit/661d3ceddabc5226a5b87638c198a6ecb2acc957) 소스는 공개되어 있습니다. 아래 표는 기존 2.x 소스 매핑을 유지하며, 개별 3.0.x 펌웨어 릴리스에 대한 매핑은 여기서 아직 검증되지 않았습니다. 공개 `meta-simaai` Yocto 레이어는 여전히 릴리스 2.1.3입니다.
+
 ## 릴리스별 커널 및 U-Boot
 
 | 플랫폼 릴리스 | 커널 버전 | 커널 커밋 | U-Boot 커밋 |
@@ -27,9 +29,7 @@ sidebar_position: 3
 
 - 저장소에는 릴리스 태그가 없습니다. 각 릴리스는 `master`의 단일 커밋이며, 제목은
   `SiMa.AI Release <version>`입니다.
-- `master`에는 항상 최신 릴리스가 있습니다. 이전 릴리스를 실행하는 보드용으로
-  이를 빌드하면, 해당 보드의 루트 파일 시스템 및 모듈과 일치하지 않는 커널
-  또는 부트로더가 만들어집니다.
+- `master`에는 현재 공개된 3.0 소스가 포함되어 있습니다. 이전 버전의 보드에는 릴리스별 커밋을 사용하세요. 최신 소스를 빌드하면 해당 보드의 루트 파일 시스템 및 모듈과 일치하지 않는 커널이나 부트로더가 만들어질 수 있습니다.
 - 실행 중인 보드의 릴리스는 `cat /etc/buildinfo`로 확인합니다.
 
 릴리스를 체크아웃하려면 다음을 실행합니다.

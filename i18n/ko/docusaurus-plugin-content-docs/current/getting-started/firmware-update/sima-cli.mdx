@@ -6,29 +6,18 @@ sidebar_position: 1
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ElxrFilesystem from '@site/src/components/ElxrFilesystem';
 
 # sima-cli로 업데이트
 
 DevKit이 실행 중이고 네트워크로 접근할 수 있으면 `sima-cli update`를 사용하세요. 이 방법은 펌웨어 이미지를 다운로드하고 DevKit에서 업데이트를 시작합니다.
 
 :::note
-`sima-cli update`는 SiMa.ai 공식 빌드를 설치합니다. 직접 빌드한 이미지라면 [이미지를 eMMC에 쓰기](/hardware/deployment/flash-image)를 참조하세요.
+직접 빌드한 이미지를 포함하여 전체 시스템 이미지를 eMMC에 직접 쓰려면 [이미지를 eMMC에 쓰기](/hardware/deployment/flash-image)를 참조하세요.
 :::
 
 :::note
 2.x 펌웨어를 실행하는 DevKit은 이 업데이트 방법으로 3.0으로 직접 전환할 수 없습니다. 먼저 [2.1.3에서 3.0.0으로 전환](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0) 절차를 따르세요. 전환 후에는 `sima-cli update`로 eLxr 3.0에서 새 릴리스로 업데이트할 수 있습니다.
-:::
-
-## eLxr 3.0 이상 업데이트의 작동 방식
-
-Palette 이미지는 **A/B 시스템 슬롯**과 오버레이 파일 시스템인 **OverlayFS**를 사용합니다. 각 슬롯에는 기본 시스템 이미지가 저장됩니다. OverlayFS는 실행 중인 이미지와 `/data/overlay` 아래의 쓰기 가능한 계층을 결합하므로 로컬에 설치한 패키지, 설정 변경 및 홈 디렉터리 파일을 재부팅과 이미지 업데이트 후에도 유지할 수 있습니다. `/data`에 저장된 다른 파일은 이 오버레이와 별개입니다.
-
-이미 eLxr 3.0 이상이 설치된 Modalix DevKit에서 `sima-cli update`는 서명된 전체 시스템 **SWU 번들**을 검증하고 **SWUpdate**로 비활성 슬롯에 설치합니다. 현재 슬롯은 계속 사용할 수 있으며 오버레이 정리를 승인하지 않는 한 `/data`가 유지됩니다. 재부팅하면 새 슬롯이 활성화되고 보드의 상태 확인 서비스가 부팅을 확인합니다. 재부팅 후 `--inspect`로 실행 중인 버전과 부팅 상태를 확인하세요.
-
-쓰기 가능한 오버레이는 슬롯 간에 공유되므로 해당 파일과 패키지 메타데이터가 새로 설치한 이미지보다 우선할 수 있습니다. `sima-cli`가 다른 이미지 빌드의 패키지 메타데이터를 감지하면 업데이트 중 오버레이 정리를 제안합니다. 승인하기 전에 필요한 파일을 백업하세요. `/data/.overlay-backup`에 저장되는 목록에는 패키지와 파일 메타데이터가 기록되며 **파일 내용은 포함되지 않습니다**. 복원용 아카이브가 아닙니다. 오버레이를 정리하는 업데이트 후에는 필요한 소프트웨어를 다시 설치하고 설정을 다시 적용하세요.
-
-:::caution 자동 확인
-`--yes` (`-y`)를 사용하면 이미지와 오버레이의 패키지 빌드 불일치가 감지될 때 오버레이 정리가 자동으로 선택됩니다. 이로 인해 로컬 패키지, 설정, 자격 증명 및 홈 디렉터리 파일이 삭제될 수 있습니다. 다른 `/data` 파일은 유지됩니다. 오버레이 유지 여부를 결정해야 한다면 대화형으로 업데이트를 검토하세요.
 :::
 
 ## 업데이트 시작
@@ -52,7 +41,7 @@ modalix:~$ sima-cli update
 eLxr 3.0 이상에서는 버전을 지정하지 않으면 게시된 GA 릴리스가 선택됩니다. 특정 릴리스를 선택하려면 다음 명령을 실행하세요.
 
 ```console
-modalix:~$ sima-cli update -v 3.0.0
+modalix:~$ sima-cli update -v 3.0.1
 ```
 
 공식 서명된 SWU 번들을 로컬 파일 또는 HTTP(S) URL로 제공할 수도 있습니다. 로컬 경로는 `sima-cli`를 실행하는 시스템의 파일을 가리킵니다.
@@ -61,10 +50,10 @@ modalix:~$ sima-cli update -v 3.0.0
 modalix:~$ sima-cli update /path/to/full-system.swu
 ```
 
-MLSoC에서 Yocto Linux를 실행하는 경우, 대신 적절한 펌웨어 아카이브 URL을 제공하십시오.
+URL 기반 업데이트는 Yocto Linux를 실행하는 MLSoC와 eLxr 3.0 이상을 실행하는 Modalix에서 모두 지원됩니다. eLxr 3.0 이상에서는 서명된 전체 시스템 `.swu` 번들을 사용하세요.
 
 ```console
-modalix:~$ sima-cli update https://your-server/image.tar.gz
+modalix:~$ sima-cli update https://your-server/full-system.swu
 ```
 
 </TabItem>
@@ -93,8 +82,30 @@ sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /
 
 이미지 또는 SWU 번들을 설치하지 않고 다운로드하려면 해당 공식 아티팩트의 URL과 함께 `sima-cli download`를 실행합니다. Netboot에 사용되는 부트 이미지와 A/B 업데이트에 사용되는 SWU 번들은 서로 다른 용도로 사용되므로 업데이트 방법에 맞는 아티팩트를 선택하십시오.
 
+예를 들어 Modalix용으로 서명된 Palette SDK 3.0.1 SWU 번들을 다운로드하려면 다음을 실행하세요. 이는 `sima-cli update -v 3.0.1`이 확인하는 URL과 같습니다.
+
+```console
+sima-cli download https://docs.sima.ai/pkg_downloads/SDK3.0.1/devkit/modalix/elxr/elxr-palette-modalix-3.0.1-agate-arm64.swu
+```
+
 </TabItem>
 </Tabs>
+
+## eLxr 3.0 이상 업데이트의 작동 방식
+
+Palette 3.0+ eLxr 이미지는 **A/B 시스템 슬롯**과 오버레이 파일 시스템인 **OverlayFS**를 사용합니다. 각 슬롯에는 기본 시스템 이미지가 저장됩니다. OverlayFS는 실행 중인 이미지와 `/data/overlay` 아래의 쓰기 가능한 계층을 결합하므로 로컬에 설치한 패키지, 설정 변경 및 홈 디렉터리 파일을 재부팅과 이미지 업데이트 후에도 유지할 수 있습니다. `/data`에 저장된 다른 파일은 이 오버레이와 별개입니다.
+
+<ElxrFilesystem />
+
+이미 eLxr 3.0 이상이 설치된 Modalix DevKit에서 `sima-cli update`는 서명된 전체 시스템 **SWU 번들**을 검증하고 **SWUpdate**로 비활성 슬롯에 설치합니다. 현재 슬롯은 계속 사용할 수 있으며 오버레이 정리를 승인하지 않는 한 `/data`가 유지됩니다. 재부팅하면 새 슬롯이 활성화되고 보드의 상태 확인 서비스가 부팅을 확인합니다. 재부팅 후 `--inspect`로 실행 중인 버전과 부팅 상태를 확인하세요.
+
+Palette SWU 이미지에는 서명이 포함되어 있습니다. 기본적으로 `sima-cli`는 [SiMa.ai 공개 서명 인증서](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem)를 다운로드하여 SWUpdate에 전달하고, 설치 전에 번들의 서명을 검증합니다. 이 인증서에는 서명 검증에 사용하는 공개 키가 포함되어 있습니다.
+
+쓰기 가능한 오버레이는 슬롯 간에 공유되므로 해당 파일과 패키지 메타데이터가 새로 설치한 이미지보다 우선할 수 있습니다. `sima-cli`가 다른 이미지 빌드의 패키지 메타데이터를 감지하면 업데이트 중 오버레이 정리를 제안합니다. 승인하기 전에 필요한 파일을 백업하세요. `/data/.overlay-backup`에 저장되는 목록에는 패키지와 파일 메타데이터가 기록되며 **파일 내용은 포함되지 않습니다**. 복원용 아카이브가 아닙니다. 오버레이를 정리하는 업데이트 후에는 필요한 소프트웨어를 다시 설치하고 설정을 다시 적용하세요.
+
+:::caution 자동 확인
+`--yes` (`-y`)를 사용하면 이미지와 오버레이의 패키지 빌드 불일치가 감지될 때 오버레이 정리가 자동으로 선택됩니다. 이로 인해 로컬 패키지, 설정, 자격 증명 및 홈 디렉터리 파일이 삭제될 수 있습니다. 다른 `/data` 파일은 유지됩니다. 오버레이 유지 여부를 결정해야 한다면 대화형으로 업데이트를 검토하세요.
+:::
 
 ## 검사, 재설정 또는 슬롯 변경
 
@@ -108,6 +119,7 @@ sima-user@sima-user-machine:~$ sima-cli update --ip {ip_address_of_the_devkit} /
 | `--dryrun` | 펌웨어 설치, 슬롯 변경 또는 오버레이 재설정 없이 업데이트, 오버레이 재설정 또는 슬롯 전환을 미리 봅니다. `--inspect`와 함께 사용할 수 없습니다. |
 | `--verbose` | 검사 또는 업데이트 출력에 상세한 패키지 비교와 오버레이 파일 분류를 추가합니다. |
 | `--reboot` | 설치, 재설정 또는 슬롯 선택이 성공하면 재부팅합니다. 이 옵션을 생략하면 안내에 따라 별도로 재부팅하세요. |
+| `--signing-cert` | 직접 서명한 eLxr 3.0 이상 이미지의 경우, 해당 공개 PEM 인증서를 HTTP(S) URL이나 로컬 파일로 제공합니다. 공식 Palette 이미지는 SiMa.ai에서 호스팅하는 인증서를 자동으로 사용합니다. |
 | `-v, --version` | 설치할 릴리스를 선택합니다. 버전이나 번들을 위치 인수로 지정할 수도 있으며 `--version`이 우선합니다. |
 | `--ip` | 호스트에서 네트워크로 접근 가능한 DevKit을 대상으로 합니다. |
 | `-y, --yes` | 확인 메시지를 건너뜁니다. 업데이트 중 이미지와 오버레이의 패키지 빌드 불일치가 감지되면 오버레이 정리도 승인합니다. |
@@ -148,3 +160,16 @@ sima-cli update --swap --reboot
 공유 오버레이 및 기타 `/data` 파일은 슬롯 전환 시에도 유지됩니다. 오버레이 사용자 지정은 선택한 버전의 파일 또는 패키지 메타데이터를 덮어쓸 수 있으므로, 슬롯 전환은 깨끗한 시스템을 복원하거나 데이터를 롤백하지 않습니다.
 
 완전한 재설치 또는 복구를 위해서는 [네트워크 부팅 복구](/hardware/getting-started/firmware-update/net-boot)를 사용하십시오. 2.x에서 3.0으로 이동하는 경우에도 여전히 [2.1.3에서 3.0.0으로 변환합니다.](/hardware/reference/tech-notes/convert-2-1-3-to-3-0-0)를 수행해야 합니다.
+
+## 서명 인증서
+
+공식 Palette 이미지는 인증서 관련 추가 옵션 없이 `sima-cli update`를 실행하세요. CLI는 [SiMa.ai에서 호스팅하는 공개 인증서](https://repo.sima.ai/elxr/deb/swupdate-signing-cert.pem)를 자동으로 다운로드하고, SWUpdate는 설치 전에 이 인증서로 이미지의 서명과 무결성을 검증합니다.
+
+자체 eLxr 3.0 이상 장치 이미지를 빌드하고 서명할 때는 `--signing-cert URL_OR_FILE`을 사용하세요. 서명에 맞는 공개 PEM 인증서를 HTTP(S) URL 또는 로컬 파일로 제공하면 SWUpdate가 직접 서명한 이미지를 검증할 수 있습니다.
+
+로컬 인증서 경로는 `sima-cli`를 실행하는 컴퓨터의 파일을 가리킵니다. `--ip`를 사용하면 호스트에서 파일을 읽고 인증서를 DevKit에 임시로 배치합니다.
+
+```console
+sima-cli update https://your-server/custom-system.swu --signing-cert https://your-server/your-signing-cert.pem
+sima-cli update --ip {ip_address_of_the_devkit} /path/to/custom-system.swu --signing-cert /path/to/your-signing-cert.pem
+```
