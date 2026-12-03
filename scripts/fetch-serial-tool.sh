@@ -31,5 +31,12 @@ mkdir -p "$DEST_DIR"
 rm -rf "$DEST_DIR"/*
 cp "$TMP_DIR/apps-web-serial/index.html" "$DEST_DIR/"
 cp -r "$TMP_DIR/apps-web-serial/media" "$DEST_DIR/"
+# The page loads its styles and scripts from these files, not from CDNs, because
+# the site's Content-Security-Policy blocks third-party scripts.
+for asset in tailwind.css vendor; do
+  if [[ -e "$TMP_DIR/apps-web-serial/$asset" ]]; then
+    cp -r "$TMP_DIR/apps-web-serial/$asset" "$DEST_DIR/"
+  fi
+done
 
 echo "[fetch-serial-tool] Updated $DEST_DIR from $SERIAL_REPO_URL"
