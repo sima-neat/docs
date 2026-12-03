@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SiMa.ai Serial Console</title>
     <link rel="icon" type="image/png" href="./media/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles and scripts are served from this folder, not from CDNs: sites
+         that host this page (developer.sima.ai) block third-party scripts with
+         a Content-Security-Policy. See README.md, "Styles". -->
+    <link rel="stylesheet" href="./tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <link rel="stylesheet" href="./vendor/xterm.css" />
+    <script src="./vendor/xterm.js"></script>
+    <script src="./vendor/xterm-addon-fit.js"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
 
@@ -133,7 +136,6 @@
         #palette-content-wrapper { overflow: hidden; }
     </style>
     <script>
-        tailwind.config = { darkMode: 'class' };
         if (localStorage.getItem('theme') === 'dark' ||
             (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -190,6 +192,25 @@
             <button id="exitFullscreenButton" title="Exit fullscreen" class="hidden fixed top-3 right-3 z-50 p-1.5 rounded-lg bg-gray-800/70 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
             </button>
+
+            <!-- ────────  Linux permissions hint (shown when no port could be selected)  ──────── -->
+            <div id="linuxPermHint" class="hidden shrink-0 rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-900/20 px-3 py-2.5">
+                <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-3L13.74 4a2 2 0 00-3.48 0L3.33 16a2 2 0 001.74 3z"/></svg>
+                    <div class="min-w-0 flex-grow text-sm text-amber-900 dark:text-amber-200">
+                        <p class="font-semibold">Devkit not in the list? On Linux you need <code class="bg-amber-100 dark:bg-amber-900/50 px-1 rounded">dialout</code> group access.</p>
+                        <p class="mt-1 text-amber-800 dark:text-amber-300/90">Serial devices such as <code class="bg-amber-100 dark:bg-amber-900/50 px-1 rounded">/dev/ttyUSB0</code> are owned by <code class="bg-amber-100 dark:bg-amber-900/50 px-1 rounded">root:dialout</code>, so the browser cannot see them until your user is in that group — even when the adapter is detected by the kernel. Run this once:</p>
+                        <div class="mt-2 flex items-center gap-2">
+                            <code id="dialoutCmd" class="flex-grow min-w-0 overflow-x-auto whitespace-nowrap bg-amber-100 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 rounded-lg px-2 py-1.5 font-mono text-xs text-amber-900 dark:text-amber-200">sudo usermod -aG dialout $USER</code>
+                            <button id="copyDialoutCmd" class="shrink-0 text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white rounded-lg px-2.5 py-1.5 transition-colors">Copy</button>
+                        </div>
+                        <p class="mt-2 text-xs text-amber-800 dark:text-amber-300/90">Then <strong>log out and back in (or reboot)</strong> — the group change does not apply to your current session. Verify with <code class="bg-amber-100 dark:bg-amber-900/50 px-1 rounded">groups | grep dialout</code>, then try connecting again. <button id="linuxHintHelp" class="underline font-semibold hover:no-underline">More help</button></p>
+                    </div>
+                    <button id="dismissLinuxHint" title="Dismiss" class="shrink-0 p-1 rounded-md text-amber-500 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
 
             <!-- Terminal card -->
             <div id="terminal-area" class="bg-white dark:bg-black rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col min-h-0">
@@ -339,8 +360,15 @@
                 <h3 class="font-semibold text-gray-900 dark:text-white text-base mb-1">Getting Started</h3>
                 <ol class="list-decimal list-inside pl-2 space-y-1">
                     <li>Use <strong>Chrome</strong> or <strong>Edge</strong> — Web Serial API is required.</li>
+                    <li><strong>Linux only:</strong> add your user to the <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">dialout</code> group, or the Devkit will not appear in the port picker (see below).</li>
                     <li>Connect your SiMa.ai Devkit via USB.</li>
                 </ol>
+            </section>
+            <section id="help-linux-dialout">
+                <h3 class="font-semibold text-gray-900 dark:text-white text-base mb-1">Linux Prerequisite: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">dialout</code> Group</h3>
+                <p>On Linux, serial devices such as <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">/dev/ttyUSB0</code> are owned by <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">root:dialout</code> with mode <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">crw-rw----</code>. If your account is not in the <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">dialout</code> group, the Devkit will <strong>not show up</strong> in the browser's port picker — even though <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">lsusb</code> and <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">dmesg</code> confirm the USB-to-Serial adapter was detected. Fix it once:</p>
+                <pre class="bg-gray-100 dark:bg-gray-700 rounded p-2 mt-1 overflow-x-auto"><code>sudo usermod -aG dialout $USER</code></pre>
+                <p class="mt-1">Then <strong>log out and back in (or reboot)</strong> — the group change does not apply to your existing session. Verify with <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">groups | grep dialout</code>. Not required on macOS or Windows.</p>
             </section>
             <section>
                 <h3 class="font-semibold text-gray-900 dark:text-white text-base mb-1">Connecting</h3>
@@ -405,6 +433,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const helpButton           = document.getElementById('helpButton');
     const helpModal            = document.getElementById('helpModal');
     const closeHelpButton      = document.getElementById('closeHelpButton');
+    const linuxPermHint        = document.getElementById('linuxPermHint');
+    const dialoutCmd           = document.getElementById('dialoutCmd');
+    const copyDialoutCmd       = document.getElementById('copyDialoutCmd');
+    const linuxHintHelp        = document.getElementById('linuxHintHelp');
+    const dismissLinuxHint     = document.getElementById('dismissLinuxHint');
     const clearLogButton       = document.getElementById('clearLogButton');
     const copyLogButton        = document.getElementById('copyLogButton');
     const exportLogButton      = document.getElementById('exportLogButton');
@@ -479,6 +512,43 @@ document.addEventListener('DOMContentLoaded', () => {
         updateStatusBar();
     }
 
+    // ── Linux dialout hint ──────────────────────────────────────────────
+    // On Linux, /dev/ttyUSB* is owned root:dialout (crw-rw----). A user outside
+    // that group gets an empty port picker even though the kernel detected the
+    // adapter, so surface the fix instead of making them find it in the docs.
+    const IS_LINUX = /linux/i.test(navigator.userAgentData?.platform || navigator.platform || '')
+                     && !/Android|CrOS/i.test(navigator.userAgent);
+
+    function maybeShowLinuxPermHint() {
+        if (!IS_LINUX || localStorage.getItem('linuxPermHintDismissed') === '1') return;
+        linuxPermHint.classList.remove('hidden');
+    }
+
+    copyDialoutCmd.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(dialoutCmd.textContent);
+            copyDialoutCmd.textContent = 'Copied!';
+        } catch {
+            // Clipboard API needs a secure context — select the text so Ctrl+C works.
+            const range = document.createRange();
+            range.selectNodeContents(dialoutCmd);
+            const sel = window.getSelection();
+            sel.removeAllRanges(); sel.addRange(range);
+            copyDialoutCmd.textContent = 'Press Ctrl+C';
+        }
+        setTimeout(() => { copyDialoutCmd.textContent = 'Copy'; }, 2000);
+    });
+
+    linuxHintHelp.addEventListener('click', () => {
+        helpModal.classList.remove('hidden');
+        document.getElementById('help-linux-dialout')?.scrollIntoView({ block: 'start' });
+    });
+
+    dismissLinuxHint.addEventListener('click', () => {
+        linuxPermHint.classList.add('hidden');
+        localStorage.setItem('linuxPermHintDismissed', '1');
+    });
+
     // ── Create connection ───────────────────────────────────────────────
     async function createNewConnection() {
         try {
@@ -502,6 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Hide empty-state message
             initialMessage.style.display = 'none';
+            linuxPermHint.classList.add('hidden');   // connected — hint no longer relevant
 
             // ── Build tab element ──
             const tabElement = document.createElement('div');
@@ -573,6 +644,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updateStatusBar();
 
         } catch (err) {
+            // NotFoundError: picker closed with nothing selected — the user cancelled,
+            // or the port was never listed (no dialout access).
+            // NetworkError:  port was listed but could not be opened — same cause.
+            if (err.name === 'NotFoundError' || err.name === 'NetworkError') maybeShowLinuxPermHint();
             if (err.name !== 'NotFoundError') console.error('Failed to connect:', err);
         }
     }
