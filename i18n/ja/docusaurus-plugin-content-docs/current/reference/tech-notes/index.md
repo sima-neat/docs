@@ -10,7 +10,7 @@ sidebar_position: 1
 
 - [NFS をセットアップする](./nfs.mdx)
 - [eLxr に変換](./elxr-conversion.mdx)
-- [1.7 から 3.0.0 へのアップグレード](./upgrade-1-7-to-3-0-0.md)
+- [1.7.0 から 3.0.0 へのアップグレード](./upgrade-1-7-to-3-0-0.md)
 - [2.1.3 から 3.0.0 にバージョンアップします。](./convert-2-1-3-to-3-0-0.md)
 - [BluetoothをModalix SoM DevKitに設定します。](./bluetooth.mdx)
 - [ROS 2 を Modalix SoM DevKit にインストールします。](./ros2.mdx)

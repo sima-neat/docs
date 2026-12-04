@@ -1,10 +1,10 @@
 ---
-title: "從 1.7 升級到 3.0.0"
+title: "從 1.7.0 升級到 3.0.0"
 description: "以三個步驟將 Modalix DevKit 從 Yocto 1.7 升級到 eLxr 3.0.0。"
 sidebar_position: 4
 ---
 
-# 從 1.7 升級到 3.0.0
+# 從 1.7.0 升級到 3.0.0
 
 本指南說明如何將執行 Yocto Linux **1.7** 的 Modalix DevKit 升級到 eLxr **3.0.0**。不支援直接升級。DevKit 必須先經過 eLxr 2.0 和 2.1.3：
 

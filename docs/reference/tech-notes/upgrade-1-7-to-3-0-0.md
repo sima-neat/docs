@@ -1,10 +1,10 @@
 ---
-title: Upgrade from 1.7 to 3.0.0
+title: Upgrade from 1.7.0 to 3.0.0
 description: Upgrade a Modalix DevKit from Yocto 1.7 to eLxr 3.0.0 in three steps.
 sidebar_position: 4
 ---
 
-# Upgrade from 1.7 to 3.0.0
+# Upgrade from 1.7.0 to 3.0.0
 
 Use this guide to upgrade a Modalix DevKit that runs Yocto Linux **1.7** to eLxr **3.0.0**. A direct upgrade is not supported. The DevKit must pass through eLxr 2.0 and 2.1.3 first:
 
