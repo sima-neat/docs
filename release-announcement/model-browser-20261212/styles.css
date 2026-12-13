@@ -114,7 +114,7 @@
 .vf-chip-text{font:600 7px 'Roboto',sans-serif;letter-spacing:.8px;fill:var(--sima-ink)}
 .vf-reveal{animation:vf-reveal 5s var(--ease) infinite backwards}
 .vf-kp{fill:var(--sima-white)}
-.vf-match{stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0;animation:vf-draw 5s var(--ease) infinite backwards}
+.vf-match{stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:vf-draw 5s var(--ease) infinite backwards}
 .vf-match-blue{stroke:var(--sima-blue)}.vf-match-lime{stroke:var(--sima-lime)}.vf-match-mint{stroke:var(--sima-mint)}
 @keyframes vf-reveal{0%{opacity:0}25%,88%{opacity:1}100%{opacity:0}}
 @keyframes vf-draw{0%{stroke-dashoffset:1;opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
@@ -149,6 +149,7 @@
 .mb-flow .fl-dim line{stroke:var(--sima-ink);stroke-width:1}
 .mb-flow .fl-dim-name{font-size:15px;fill:var(--muted)}
 .mb-flow .fl-dim-val{font-size:16px;font-weight:600;fill:var(--sima-ink)}
+.mb-flow .fl-dim-note{font-size:13px;fill:var(--muted)}
 .mb-flow .fl-frame{fill:var(--sima-white);stroke:var(--sima-ink);stroke-width:1.5}
 .mb-flow .fl-f1{transform:translate(115px,0)}
 .mb-flow .fl-f2{transform:translate(280px,0)}

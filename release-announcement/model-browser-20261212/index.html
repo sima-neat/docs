@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../brand.css?v=2">
   <link rel="stylesheet" href="../landing.css">
-  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="styles.css?v=66">
   <link rel="stylesheet" href="../layout.css?v=2">
 </head>
 <body>
@@ -136,7 +136,7 @@
 
   <section class="mb-section mb-tinted" id="accelerator" aria-labelledby="accelerator-title">
     <div class="section-heading"><div><p class="eyebrow">02 / ACCELERATOR-ONLY RESULTS</p><h2 id="accelerator-title">Precise on-chip<br>performance.</h2></div></div>
-    <p class="mb-intro">With this release, vision model pages report pipeline results, from preprocessing to postprocessing, separately from accelerator-only results for the model on the MLA. Use pipeline results to plan an application, and accelerator-only results to compare models on the chip itself.</p>
+    <p class="mb-intro">With this release, vision model pages report pipeline results separately from accelerator-only results. Pipeline throughput and pipeline latency include the preprocessing and postprocessing the model needs. Accelerator-only results cover the model on the MLA alone. Use pipeline results to plan an application, and accelerator-only results to compare models on the chip itself.</p>
     <div class="mb-split mb-acc">
       <div class="mb-acc-text">
         <div class="mb-metrics" role="region" aria-label="New metrics" tabindex="0"><table>
@@ -155,8 +155,8 @@
         </table></div>
       </div>
       <figure class="mb-acc-figure">
-        <svg class="mb-flow" viewBox="0 0 560 250" role="img" aria-labelledby="mb-flow-title">
-          <title id="mb-flow-title">Frames pass through preprocessing, the model on the MLA and postprocessing, several at a time. Pipeline throughput, 1,310.3 inferences/s, covers all three steps; accelerator-only latency, 0.75 ms, covers only the MLA.</title>
+        <svg class="mb-flow" viewBox="0 0 560 268" role="img" aria-labelledby="mb-flow-title">
+          <title id="mb-flow-title">Frames pass through preprocessing, the model on the MLA and postprocessing, several at a time. Pipeline throughput, 1,310.3 inferences/s, covers all three steps: preprocessing, the model and postprocessing; accelerator-only latency, 0.75 ms, covers only the MLA.</title>
           <g class="fl-dim fl-dim-mla">
             <line x1="200" y1="44" x2="360" y2="44"/><line x1="200" y1="38" x2="200" y2="50"/><line x1="360" y1="38" x2="360" y2="50"/>
             <text x="280" y="26" text-anchor="middle"><tspan class="fl-dim-name">Accelerator-only latency</tspan><tspan class="fl-dim-val" dx="6">0.75 ms</tspan></text>
@@ -174,7 +174,8 @@
           <rect class="fl-frame fl-f3" x="-11" y="97" width="22" height="22" rx="4"/>
           <g class="fl-dim">
             <line x1="40" y1="200" x2="520" y2="200"/><line x1="40" y1="194" x2="40" y2="206"/><line x1="520" y1="194" x2="520" y2="206"/>
-            <text x="280" y="232" text-anchor="middle"><tspan class="fl-dim-name">Pipeline throughput</tspan><tspan class="fl-dim-val" dx="6">1,310.3 inferences/s</tspan></text>
+            <text x="280" y="230" text-anchor="middle"><tspan class="fl-dim-name">Pipeline throughput</tspan><tspan class="fl-dim-val" dx="6">1,310.3 inferences/s</tspan></text>
+            <text class="fl-dim-note" x="280" y="254" text-anchor="middle">Preprocessing + model + postprocessing</text>
           </g>
         </svg>
         <figcaption>YOLOv8n-seg W8A8</figcaption>
