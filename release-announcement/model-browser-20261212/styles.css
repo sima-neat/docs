@@ -61,7 +61,6 @@
 .mb-wer-table .mb-colgroups th.mb-perf span{margin-left:0}
 .mb-wer-table tbody+tbody{border-top:1px solid var(--line)}
 .mb-wer-table .mb-fam th{font-size:16px;font-weight:500;padding:20px 0 6px;text-align:left}
-.mb-wer-table .mb-fam span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
 .mb-wer-table tbody tr:not(.mb-fam) th{font-size:14px;color:var(--muted);padding:7px 0 7px 16px;white-space:nowrap}
 .mb-wer-table td{font-size:15px;font-weight:500;padding:7px 0 7px 28px;white-space:nowrap}
 .mb-wer-table thead th.mb-perf,.mb-wer-table td.mb-perf{padding-left:48px}
@@ -189,7 +188,6 @@
   .mb-intro{font-size:16px;margin-bottom:28px}
   .mb-wer-chart{padding:6px 18px 18px}
   .mb-wer-table thead{display:none}
-  .mb-wer-table .mb-fam span{display:block;margin:2px 0 0}
   .mb-wer-table tbody tr:not(.mb-fam){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:10px 0}
   .mb-wer-table tbody tr:not(.mb-fam)>*{padding:0;text-align:left;width:auto}
   .mb-wer-table tbody tr:not(.mb-fam) th{grid-column:1/-1;color:var(--ink);white-space:normal;padding:0}
