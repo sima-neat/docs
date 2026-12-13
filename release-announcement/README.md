@@ -157,5 +157,7 @@ that earlier Palette versions did not exist.
 detail pages, using the palette from [sima.ai](https://sima.ai/): white and light
 gray surfaces, dark navy text, corporate blue, and secondary green, lime and
 purple accents. Darker blue variants are used for small text and hover states.
+Two navy shades, `--sima-ink-card` and `--sima-ink-line`, fill cards and draw
+lines on dark bands.
 Keep palette changes in this shared file and retain the brand stylesheet before
 each page's component stylesheet.
