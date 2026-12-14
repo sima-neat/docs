@@ -18,7 +18,7 @@ merge, so read every number again from the
 | 153 models, 52 model families, 284 variants, 17 tasks | the catalog's Table view, Cards view and Task filter; variants are the precisions the Table view lists, each model counted once |
 | (+13) models, (+5) families, (+26) variants | the same counts on the production Model Browser on December 12: 140 models, 47 families, 258 variants, 17 tasks |
 | Speech table: WER, CER, RTFx, pipeline latency, SoC power | each W8A16 model page, Performance and Accuracy sections |
-| Speech table: FP32 WER and CER | [Model Browser FP32 baselines](https://developer.sima.ai/models/reference-metrics.dfdf8d1cbd9b.json) for English FLEURS, read December 14, 2026 |
+| Speech table: FP32 WER and CER | [Model Browser FP32 baselines](https://developer.sima.ai/models/reference-metrics.dfdf8d1cbd9b.json) for English FLEURS, read December 14, 2026; Whisper FP32 updated to OpenAI standard decoding in `sima-neat/models` #1640 |
 | Whisper has its first results | the production Model Browser on December 12 shows the three Whisper models as not measured |
 | Parakeet and Fluid Speech Pro: 25 European languages, new text every 2 seconds from a 14-second window | each model's README in `sima-neat/models` |
 | Accelerator section: YOLOv8n-seg W8A8 pipeline throughput 1,310.3 inferences/s, accelerator-only throughput 1,335.1 inferences/s, accelerator-only latency 0.75 ms | the model page's Performance details; mean of 200 runs from `sima-neat/models` #1543; the old names Throughput and Average latency from #1610 |
