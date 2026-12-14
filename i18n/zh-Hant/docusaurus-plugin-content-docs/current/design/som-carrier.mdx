@@ -104,7 +104,7 @@ SDK 2.1 或更新版本，並已安裝 Palette 套件以提供圖形支援。您
 | SPI | `SPI0`、`SPI1`；`SPI1` 與模組上的 QSPI 快閃記憶體多工共用 |
 | 電源與控制 | `SYS_RESET#`、`POWER_EN`、`SHUTDOWN_REQ#`、`SLEEP/WAKE#`、`MODE_SLEEP#`、`FORCE_RECOVERY#` |
 
-位於模組上但未引出的元件：LPDDR5（DDR0-1 與 DDR2-3 上的 ×64）、eMMC 快閃記憶體（×8）、狀態 LED，以及 `I2C_MGMT` 裝置：EEPROM、即時時鐘、時脈產生器與 TPM。
+位於模組上但未引出的元件：LPDDR5（DDR0-1 與 DDR2-3 上的 ×64）、eMMC 快閃記憶體（×8）、狀態 LED，以及 `I2C_MGMT` 裝置：EEPROM、即時時鐘、時脈產生器。
 
 :::tip
 `FORCE_RECOVERY#` 會驅動 SPI 多工器，在模組上的 QSPI 快閃記憶體與 SoC 快閃記憶體路徑之間進行選擇。如果您希望不拆解系統即可進行復原，請將此訊號引出。
