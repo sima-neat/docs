@@ -63,7 +63,6 @@
 .mb-wer-table .mb-fam th{font-size:16px;font-weight:500;padding:20px 0 6px;text-align:left}
 .mb-wer-table tbody tr:not(.mb-fam) th{font-size:14px;color:var(--muted);padding:7px 0 7px 16px;white-space:nowrap}
 .mb-wer-table td{font-size:15px;font-weight:500;padding:7px 0 7px 28px;white-space:nowrap}
-.mb-wer-table td small{display:block;font:400 12px/1.4 monospace;color:var(--muted)}
 .mb-wer-table thead th.mb-perf,.mb-wer-table td.mb-perf{padding-left:48px}
 .mb-wer-table tbody tr:last-child>*{padding-bottom:18px}
 .mb-wer-chart .mb-foot{margin-top:4px}
@@ -150,7 +149,6 @@
 .mb-flow .fl-dim line{stroke:var(--sima-ink);stroke-width:1}
 .mb-flow .fl-dim-name{font-size:15px;fill:var(--muted)}
 .mb-flow .fl-dim-val{font-size:16px;font-weight:600;fill:var(--sima-ink)}
-.mb-flow .fl-dim-note{font-size:13px;fill:var(--muted)}
 .mb-flow .fl-frame{fill:var(--sima-white);stroke:var(--sima-ink);stroke-width:1.5}
 .mb-flow .fl-f1{transform:translate(115px,0)}
 .mb-flow .fl-f2{transform:translate(280px,0)}
