@@ -63,6 +63,7 @@
 .mb-wer-table .mb-fam th{font-size:16px;font-weight:500;padding:20px 0 6px;text-align:left}
 .mb-wer-table tbody tr:not(.mb-fam) th{font-size:14px;color:var(--muted);padding:7px 0 7px 16px;white-space:nowrap}
 .mb-wer-table td{font-size:15px;font-weight:500;padding:7px 0 7px 28px;white-space:nowrap}
+.mb-baseline{display:block;color:var(--muted)}
 .mb-wer-table thead th.mb-perf,.mb-wer-table td.mb-perf{padding-left:48px}
 .mb-wer-table tbody tr:last-child>*{padding-bottom:18px}
 .mb-wer-chart .mb-foot{margin-top:4px}
