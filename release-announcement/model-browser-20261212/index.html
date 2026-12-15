@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../brand.css?v=2">
   <link rel="stylesheet" href="../landing.css">
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="styles.css?v=70">
   <link rel="stylesheet" href="../layout.css?v=2">
 </head>
 <body>
@@ -104,33 +104,33 @@
     <p class="mb-intro">This release adds three state-of-the-art automatic speech recognition (ASR) model families. Nemotron streams live audio with new text every 80 or 320&nbsp;ms, for live captions and voice interfaces. Parakeet and Fluid Speech Pro transcribe recorded audio in 25 European languages and can also stream, with new text every 2&nbsp;s. Whisper also gains its first accuracy and performance results.</p>
     <figure class="mb-wer-chart">
       <div class="mb-wer-table" role="region" aria-label="New speech recognition models" tabindex="0"><table>
-        <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup></colgroup>
+        <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup></colgroup>
         <thead>
-          <tr class="mb-colgroups"><td></td><th scope="colgroup" colspan="2"><span>Accuracy</span></th><th scope="colgroup" colspan="2" class="mb-perf"><span>Performance</span></th><th scope="colgroup" class="mb-perf"><span>Power</span></th></tr>
-          <tr><th scope="col">Model</th><th scope="col">WER</th><th scope="col">CER</th><th scope="col" class="mb-perf">RTFx</th><th scope="col">Pipeline latency</th><th scope="col" class="mb-perf">SoC power</th></tr>
+          <tr class="mb-colgroups"><td></td><th scope="colgroup" colspan="2"><span>WER</span></th><th scope="colgroup" colspan="2"><span>CER</span></th><th scope="colgroup" colspan="2"><span>Performance</span></th><th scope="colgroup"><span>Power</span></th></tr>
+          <tr><th scope="col">Model</th><th scope="col">W8A16</th><th scope="col">FP32</th><th scope="col">W8A16</th><th scope="col">FP32</th><th scope="col">RTFx</th><th scope="col">Pipeline latency</th><th scope="col">SoC power</th></tr>
         </thead>
         <tbody>
-          <tr class="mb-fam"><th scope="rowgroup" colspan="6">Parakeet TDT 0.6B v3</th></tr>
-          <tr><th scope="row">New text every 2&nbsp;s</th><td data-label="WER">5.58%</td><td data-label="CER">2.77%</td><td class="mb-perf" data-label="RTFx">17.4×</td><td data-label="Pipeline latency">103.3 ms</td><td class="mb-perf" data-label="SoC power">5.32 W</td></tr>
+          <tr class="mb-fam"><th scope="rowgroup" colspan="8">Parakeet TDT 0.6B v3</th></tr>
+          <tr><th scope="row">New text every 2&nbsp;s</th><td class="mb-measured" data-label="WER W8A16">5.58%</td><td class="mb-baseline" data-label="WER FP32">5.24%</td><td class="mb-measured" data-label="CER W8A16">2.77%</td><td class="mb-baseline" data-label="CER FP32">2.41%</td><td data-label="RTFx">17.4×</td><td data-label="Pipeline latency">103.3 ms</td><td data-label="SoC power">5.32 W</td></tr>
         </tbody>
         <tbody>
-          <tr class="mb-fam"><th scope="rowgroup" colspan="6">Nemotron 3.5 ASR Streaming 0.6B</th></tr>
-          <tr><th scope="row">New text every 320&nbsp;ms</th><td data-label="WER">8.56%</td><td data-label="CER">3.80%</td><td class="mb-perf" data-label="RTFx">7.5×</td><td data-label="Pipeline latency">41.8 ms</td><td class="mb-perf" data-label="SoC power">5.05 W</td></tr>
-          <tr><th scope="row">New text every 80&nbsp;ms</th><td data-label="WER">9.63%</td><td data-label="CER">4.45%</td><td class="mb-perf" data-label="RTFx">2.7×</td><td data-label="Pipeline latency">29.4 ms</td><td class="mb-perf" data-label="SoC power">5.11 W</td></tr>
+          <tr class="mb-fam"><th scope="rowgroup" colspan="8">Nemotron 3.5 ASR Streaming 0.6B</th></tr>
+          <tr><th scope="row">New text every 320&nbsp;ms</th><td class="mb-measured" data-label="WER W8A16">8.56%</td><td class="mb-baseline" data-label="WER FP32">8.26%</td><td class="mb-measured" data-label="CER W8A16">3.80%</td><td class="mb-baseline" data-label="CER FP32">3.61%</td><td data-label="RTFx">7.5×</td><td data-label="Pipeline latency">41.8 ms</td><td data-label="SoC power">5.05 W</td></tr>
+          <tr><th scope="row">New text every 80&nbsp;ms</th><td class="mb-measured" data-label="WER W8A16">9.63%</td><td class="mb-baseline" data-label="WER FP32">9.51%</td><td class="mb-measured" data-label="CER W8A16">4.45%</td><td class="mb-baseline" data-label="CER FP32">4.43%</td><td data-label="RTFx">2.7×</td><td data-label="Pipeline latency">29.4 ms</td><td data-label="SoC power">5.11 W</td></tr>
         </tbody>
         <tbody>
-          <tr class="mb-fam"><th scope="rowgroup" colspan="6">Fluid Speech Pro</th></tr>
-          <tr><th scope="row">Verbatim, new text every 2&nbsp;s</th><td data-label="WER">4.70%</td><td data-label="CER">2.00%</td><td class="mb-perf" data-label="RTFx">15.9×</td><td data-label="Pipeline latency">113.1 ms</td><td class="mb-perf" data-label="SoC power">5.20 W</td></tr>
-          <tr><th scope="row">Clean, new text every 2&nbsp;s</th><td data-label="WER">4.97%</td><td data-label="CER">2.03%</td><td class="mb-perf" data-label="RTFx">17.5×</td><td data-label="Pipeline latency">102.9 ms</td><td class="mb-perf" data-label="SoC power">5.73 W</td></tr>
+          <tr class="mb-fam"><th scope="rowgroup" colspan="8">Fluid Speech Pro</th></tr>
+          <tr><th scope="row">Verbatim, new text every 2&nbsp;s</th><td class="mb-measured" data-label="WER W8A16">4.70%</td><td class="mb-baseline" data-label="WER FP32">4.62%</td><td class="mb-measured" data-label="CER W8A16">2.00%</td><td class="mb-baseline" data-label="CER FP32">1.96%</td><td data-label="RTFx">15.9×</td><td data-label="Pipeline latency">113.1 ms</td><td data-label="SoC power">5.20 W</td></tr>
+          <tr><th scope="row">Clean, new text every 2&nbsp;s</th><td class="mb-measured" data-label="WER W8A16">4.97%</td><td class="mb-baseline" data-label="WER FP32">4.92%</td><td class="mb-measured" data-label="CER W8A16">2.03%</td><td class="mb-baseline" data-label="CER FP32">2.03%</td><td data-label="RTFx">17.5×</td><td data-label="Pipeline latency">102.9 ms</td><td data-label="SoC power">5.73 W</td></tr>
         </tbody>
         <tbody>
-          <tr class="mb-fam"><th scope="rowgroup" colspan="6">Whisper</th></tr>
-          <tr><th scope="row">Small</th><td data-label="WER">6.53%</td><td data-label="CER">2.82%</td><td class="mb-perf" data-label="RTFx">35.8×</td><td data-label="Pipeline latency">708.6 ms</td><td class="mb-perf" data-label="SoC power">4.80 W</td></tr>
-          <tr><th scope="row">Medium</th><td data-label="WER">4.77%</td><td data-label="CER">2.02%</td><td class="mb-perf" data-label="RTFx">17.5×</td><td data-label="Pipeline latency">1,450.1 ms</td><td class="mb-perf" data-label="SoC power">6.79 W</td></tr>
-          <tr><th scope="row">Large v3 Turbo</th><td data-label="WER">4.51%</td><td data-label="CER">1.89%</td><td class="mb-perf" data-label="RTFx">28.8×</td><td data-label="Pipeline latency">882.4 ms</td><td class="mb-perf" data-label="SoC power">5.92 W</td></tr>
+          <tr class="mb-fam"><th scope="rowgroup" colspan="8">Whisper</th></tr>
+          <tr><th scope="row">Small</th><td class="mb-measured" data-label="WER W8A16">6.53%</td><td class="mb-baseline" data-label="WER FP32">5.94%</td><td class="mb-measured" data-label="CER W8A16">2.82%</td><td class="mb-baseline" data-label="CER FP32">2.42%</td><td data-label="RTFx">35.8×</td><td data-label="Pipeline latency">708.6 ms</td><td data-label="SoC power">4.80 W</td></tr>
+          <tr><th scope="row">Medium</th><td class="mb-measured" data-label="WER W8A16">4.77%</td><td class="mb-baseline" data-label="WER FP32">4.38%</td><td class="mb-measured" data-label="CER W8A16">2.02%</td><td class="mb-baseline" data-label="CER FP32">1.91%</td><td data-label="RTFx">17.5×</td><td data-label="Pipeline latency">1,450.1 ms</td><td data-label="SoC power">6.79 W</td></tr>
+          <tr><th scope="row">Large v3 Turbo</th><td class="mb-measured" data-label="WER W8A16">4.51%</td><td class="mb-baseline" data-label="WER FP32">4.47%</td><td class="mb-measured" data-label="CER W8A16">1.89%</td><td class="mb-baseline" data-label="CER FP32">1.82%</td><td data-label="RTFx">28.8×</td><td data-label="Pipeline latency">882.4 ms</td><td data-label="SoC power">5.92 W</td></tr>
         </tbody>
       </table></div>
-      <p class="mb-foot">W8A16 on English FLEURS. Lower WER and CER are better. RTFx: seconds of audio per second. Verbatim keeps fillers such as “um”; Clean drops them.</p>
+      <p class="mb-foot">English FLEURS. Lower WER and CER are better. Performance and power use W8A16. Whisper FP32 uses OpenAI standard decoding; Modalix uses greedy decoding. RTFx: audio seconds per second. Verbatim keeps fillers. Clean drops them.</p>
     </figure>
   </section>
 
@@ -155,7 +155,7 @@
         </table></div>
       </div>
       <figure class="mb-acc-figure">
-        <svg class="mb-flow" viewBox="0 0 560 268" role="img" aria-labelledby="mb-flow-title">
+        <svg class="mb-flow" viewBox="0 0 560 244" role="img" aria-labelledby="mb-flow-title">
           <title id="mb-flow-title">Frames pass through preprocessing, the model on the MLA and postprocessing, several at a time. Pipeline throughput, 1,310.3 inferences/s, covers all three steps: preprocessing, the model and postprocessing; accelerator-only latency, 0.75 ms, covers only the MLA.</title>
           <g class="fl-dim fl-dim-mla">
             <line x1="200" y1="44" x2="360" y2="44"/><line x1="200" y1="38" x2="200" y2="50"/><line x1="360" y1="38" x2="360" y2="50"/>
@@ -175,7 +175,6 @@
           <g class="fl-dim">
             <line x1="40" y1="200" x2="520" y2="200"/><line x1="40" y1="194" x2="40" y2="206"/><line x1="520" y1="194" x2="520" y2="206"/>
             <text x="280" y="230" text-anchor="middle"><tspan class="fl-dim-name">Pipeline throughput</tspan><tspan class="fl-dim-val" dx="6">1,310.3 inferences/s</tspan></text>
-            <text class="fl-dim-note" x="280" y="254" text-anchor="middle">Preprocessing + model + postprocessing</text>
           </g>
         </svg>
         <figcaption>YOLOv8n-seg W8A8</figcaption>
