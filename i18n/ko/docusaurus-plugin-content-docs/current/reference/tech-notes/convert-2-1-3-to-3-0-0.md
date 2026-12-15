@@ -67,6 +67,12 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 
 인터넷 연결을 공유하는 직접 이더넷 연결을 권장합니다.
 
+:::warning Modalix PCIe (HHHL) 카드
+변환을 시작하기 전에 카드의 이더넷 포트를 케이블로 호스트에 연결하고, 해당 호스트 인터페이스에서 네트워크 연결을 설정합니다.
+
+이 절차에서는 [PCIe 인터페이스를 통한 이더넷(가상 이더넷)](/hardware/getting-started/pcie-mode/virtual-network)을 사용하지 마십시오. 카드가 네트워크를 통해 부팅되는 동안에는 이 인터페이스를 사용할 수 없으므로, 호스트가 이 인터페이스로만 카드에 접근할 수 있으면 변환이 실패합니다.
+:::
+
 1. 보드의 이더넷 포트를 호스트에 연결합니다.
 2. 호스트에서 인터넷 공유를 활성화합니다.
    - **Ubuntu**: [네트워크 설정](/hardware/getting-started/standalone-mode/network)에 설명된 공유 연결 절차를 따르세요.
