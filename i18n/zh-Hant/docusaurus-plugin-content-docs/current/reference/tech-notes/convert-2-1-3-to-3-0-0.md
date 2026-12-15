@@ -67,6 +67,12 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 
 建議使用直接的乙太網路連線，並啟用網際網路共用功能。
 
+:::warning Modalix PCIe (HHHL) 卡
+開始轉換前，請先用網路線將卡上的乙太網路埠連接到主機，並在該主機介面上設定網路連線。
+
+此程序請勿使用[透過 PCIe 介面的乙太網路（虛擬乙太網路）](/hardware/getting-started/pcie-mode/virtual-network)。卡透過網路開機期間無法使用此介面，因此若主機只能透過此介面連線到卡，轉換將會失敗。
+:::
+
 1. 將板卡的乙太網路埠連接到主機。
 2. 在主機上啟用網際網路共用：
    - **Ubuntu**：請依照 [網路設定](/hardware/getting-started/standalone-mode/network) 中的「共享連線」程序操作。
