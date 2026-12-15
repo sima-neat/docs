@@ -67,6 +67,12 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 
 インターネット共有機能を備えた有線イーサネット接続を推奨します。
 
+:::warning Modalix PCIe (HHHL) カード
+変換を開始する前に、カードのイーサネットポートをケーブルでホストに接続し、そのホスト側インターフェースでネットワーク接続を設定してください。
+
+この手順では、[PCIeインターフェース経由のイーサネット（仮想イーサネット）](/hardware/getting-started/pcie-mode/virtual-network)を使用しないでください。カードがネットワーク経由で起動している間はこのインターフェースを利用できないため、ホストがこのインターフェースでしかカードにアクセスできない場合、変換は失敗します。
+:::
+
 1. ボードのイーサネットポートをホストに接続します。
 2. ホストでインターネット共有を有効にします。
    - **Ubuntu**: [ネットワーク設定](/hardware/getting-started/standalone-mode/network) に記載されている、共有接続の手順に従ってください。

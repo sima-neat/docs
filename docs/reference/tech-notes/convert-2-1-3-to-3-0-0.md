@@ -67,6 +67,12 @@ Run the commands in this section **on the board**.
 
 A direct Ethernet connection with Internet sharing is recommended.
 
+:::warning Modalix PCIe (HHHL) cards
+Connect a cable from the card's Ethernet port to the host, and set up the network connection on that host interface before you start the conversion.
+
+Do not use the [Ethernet-over-PCIe (virtual Ethernet) interface](/hardware/getting-started/pcie-mode/virtual-network) for this procedure. It is not available while the card boots over the network, so the conversion fails if the host can only reach the card through it.
+:::
+
 1. Connect the board's Ethernet port to the host.
 2. Enable Internet sharing on the host:
    - **Ubuntu**: follow the shared-connection procedure in [Network Setup](/hardware/getting-started/standalone-mode/network).
