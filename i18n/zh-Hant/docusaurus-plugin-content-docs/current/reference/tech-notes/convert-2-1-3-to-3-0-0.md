@@ -56,7 +56,7 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 4. 開始韌體更新：
 
    ```bash
-   sima-cli update
+   sima-cli update -v 2.1.3
    ```
 
 5. 請依照螢幕上的指示，安裝最新的 **2.1.3** 版本。

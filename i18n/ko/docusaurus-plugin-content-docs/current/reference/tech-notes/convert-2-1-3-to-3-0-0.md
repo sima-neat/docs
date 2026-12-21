@@ -56,7 +56,7 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 4. 펌웨어 업데이트를 시작합니다.
 
    ```bash
-   sima-cli update
+   sima-cli update -v 2.1.3
    ```
 
 5. 화면에 표시되는 안내에 따라 최신 **2.1.3** 버전을 설치하십시오.
