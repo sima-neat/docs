@@ -42,7 +42,7 @@ The core (Neat framework) documentation.
 
 Inside the Palette SDK container, `/neat-resources/core-src` and the installed
 public headers are the authoritative API ground truth (see the
-`neat-application-builder` skill).
+`sima-build-app` skill).
 
 ## Examples — https://developer.sima.ai/examples
 

@@ -271,7 +271,7 @@ Shortcuts:
 - Need an RTSP test source? `sima-cli install gh:sima-ai/tool-mediasources` then `./mediasrc.sh <video-dir>`
 - View live output (video + detection overlay) in **Insight** — the URL printed by `neat` in Phase 3.
 
-Writing your own application (Model/Graph/Run C++ or PyNeat APIs) is beyond this page: start with [Develop Apps](https://developer.sima.ai/software/develop-apps/), the minimal [Hello Neat!](https://developer.sima.ai/software/develop-apps/hello-neat/minimal/) example, the [Tutorials](https://developer.sima.ai/software/tutorials/), and the [C++](https://developer.sima.ai/software/reference/cppapi/) / [Python](https://developer.sima.ai/software/reference/pythonapi/) API references. If the `neat-application-builder` skill is installed (`sima-cli playbooks`), use it.
+Writing your own application (Model/Graph/Run C++ or PyNeat APIs) is beyond this page: start with [Develop Apps](https://developer.sima.ai/software/develop-apps/), the minimal [Hello Neat!](https://developer.sima.ai/software/develop-apps/hello-neat/minimal/) example, the [Tutorials](https://developer.sima.ai/software/tutorials/), and the [C++](https://developer.sima.ai/software/reference/cppapi/) / [Python](https://developer.sima.ai/software/reference/pythonapi/) API references. If the `sima-build-app` skill is installed (`sima-cli playbooks`), use it.
 
 **Verify:** `./build.sh` exits 0; the app runs on the DevKit and prints detections (or they appear in Insight).
 
