@@ -56,7 +56,7 @@ curl -fsSL https://artifacts.neat.sima.ai/sima-cli/linux-mac.sh | bash
 4. Розпочніть оновлення прошивки:
 
    ```bash
-   sima-cli update
+   sima-cli update -v 2.1.3
    ```
 
 5. Дотримуйтесь інструкцій на екрані, щоб встановити останню версію **2.1.3**.
