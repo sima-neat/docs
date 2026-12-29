@@ -297,7 +297,7 @@ GenAI example apps (voice/vision assistants with OpenAI-compatible serving) live
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sima-neat/apps/main/scripts/get-example.sh | bash -s -- multimodal-assistant
-cd multimodal-assistant && ./setup.sh && ./run.sh
+cd neat-genai-studio && ./setup.sh && ./run.sh
 ```
 
 Compiling your **own** GenAI model (rather than pulling a pre-compiled one) requires the Model Compiler host specs from Phase 0 (128 GB RAM recommended).
