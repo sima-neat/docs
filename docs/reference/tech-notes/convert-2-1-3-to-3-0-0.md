@@ -56,7 +56,7 @@ Run the commands in this section **on the board**.
 4. Start the firmware update:
 
    ```bash
-   sima-cli update
+   sima-cli update -v 2.1.3
    ```
 
 5. Follow the instructions on the screen to install the latest **2.1.3** release.
