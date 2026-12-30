@@ -149,7 +149,7 @@ Go deeper: [Palette SDK documentation](https://developer.sima.ai/software/gettin
 
 Skip this phase if you accepted the Model Compiler prompt in Phase 3, or if you only run pre-compiled models from the Model Zoo.
 
-On the host (Ubuntu; pick `arm64` on aarch64 hosts — on macOS install inside the Palette SDK shell instead):
+On the host (Ubuntu 24.04; pick `arm64` on aarch64 hosts — on Ubuntu 22.04 and macOS install inside the Palette SDK shell instead):
 
 ```bash
 sima-cli neat install model-compiler/amd64@v%model_compiler_version%
