@@ -386,6 +386,11 @@
   color: var(--developer-center-shell-muted);
 }
 
+.developer-center-shell .developer-center-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .developer-center-shell .developer-center-search-clear {
   flex: 0 0 auto;
   display: flex;
